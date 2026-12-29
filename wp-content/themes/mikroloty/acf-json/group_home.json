@@ -68,29 +68,6 @@
             "type": "text"
         },
         {
-            "key": "field_home_tab_gallery",
-            "label": "Galeria",
-            "type": "tab",
-            "placement": "top"
-        },
-        {
-            "key": "field_home_gallery",
-            "label": "Galeria zawodów",
-            "name": "gallery",
-            "type": "gallery",
-            "instructions": "Pierwsze zdjęcie wyświetla się jako duże (2×2). Sekcja ukrywa się, gdy galeria jest pusta.",
-            "return_format": "array",
-            "library": "all",
-            "preview_size": "medium"
-        },
-        {
-            "key": "field_home_gallery_link",
-            "label": "Link „Wszystkie zdjęcia\"",
-            "name": "gallery_link",
-            "type": "link",
-            "return_format": "array"
-        },
-        {
             "key": "field_home_tab_headers",
             "label": "Nagłówki sekcji",
             "type": "tab",
@@ -170,5 +147,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1783254190
+    "modified": 1798560000
 }

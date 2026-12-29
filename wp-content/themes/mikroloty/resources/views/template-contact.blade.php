@@ -8,7 +8,6 @@
     @php
         the_post();
         $title = get_the_title();
-        $lead = has_excerpt() ? get_the_excerpt() : 'Masz pytanie o zawody, licencje albo chcesz zacząć startować? Napisz do Komisji Mikrolotowej - odpowiadamy w ciągu kilku dni roboczych.';
 
         $address = get_field('contact_address', 'option');
         $email = get_field('contact_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
@@ -16,10 +15,14 @@
         $people = get_field('contact_people', 'option') ?: [];
         $map = get_field('contact_map', 'option');
 
+        $addressLines = array_filter(array_map('trim', preg_split('/<br\s*\/?>|\R/i', (string) mikroloty_t($address))));
+        $phoneText = $phone ? mikroloty_t($phone) : '';
+
+        // Icon = SVG path, lines = visible text, url = optional link.
         $info = array_filter([
-            ['icon' => '@', 'label' => __('E-mail', 'mikroloty'), 'value' => $email],
-            $phone ? ['icon' => '☎', 'label' => __('Telefon', 'mikroloty'), 'value' => mikroloty_t($phone)] : null,
-            $address ? ['icon' => '⌖', 'label' => __('Adres', 'mikroloty'), 'value' => mikroloty_t(wp_strip_all_tags($address))] : null,
+            ['icon' => 'M3 7l9 6 9-6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'label' => __('E-mail', 'mikroloty'), 'lines' => [$email], 'url' => 'mailto:' . $email],
+            $phoneText ? ['icon' => 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2', 'label' => __('Telefon', 'mikroloty'), 'lines' => [$phoneText], 'url' => 'tel:' . preg_replace('/[^\d+]/', '', $phoneText)] : null,
+            $addressLines ? ['icon' => 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'label' => __('Adres', 'mikroloty'), 'lines' => $addressLines, 'url' => null] : null,
         ]);
 
         $topics = [
@@ -30,57 +33,61 @@
             __('Inne', 'mikroloty'),
         ];
         $status = $_GET['contact'] ?? null;
-        $inputCls = 'border border-line-2 bg-white outline-none w-full text-ink';
-        $inputStyle = 'padding:12px 14px;font-size:14.5px;';
     @endphp
 
-    <x-page-header :title="$title" :lead="$lead" :crumbs="[['label' => $title]]" />
+    <x-page-header :title="$title" :crumbs="[['label' => $title]]" />
 
-    <section class="bg-white" style="padding-block:clamp(48px,7vw,80px);">
-        <div class="container-site grid gap-x-16 gap-y-9 items-start" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+    <section class="bg-white" style="padding-block:24px clamp(44px,6vw,72px);">
+        <div class="container-site grid grid-cols-1 gap-5 lg:grid-cols-2">
 
             {{-- Info --}}
-            <div>
-                <h2 class="font-heading font-bold text-primary m-0 mb-6 heading-line" style="font-size:24px;">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
-                <div class="flex flex-col gap-[22px]">
+            <div class="bg-surface" style="padding:30px clamp(16px,2vw,25px);">
+                <h2 class="section-title heading-line mb-[25px]">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
+                <div class="flex flex-col gap-5">
                     @foreach ($info as $c)
                         <div class="flex gap-4 items-start">
-                            <span class="flex-shrink-0 bg-primary text-accent flex items-center justify-center font-heading font-bold" style="width:44px;height:44px;">{{ $c['icon'] }}</span>
-                            <div>
-                                <div class="uppercase font-bold text-primary mb-1" style="font-size:12px;letter-spacing:0.08em;">{{ $c['label'] }}</div>
-                                <div class="text-ink" style="font-size:15.5px;line-height:1.5;">{{ $c['value'] }}</div>
+                            <span class="flex-none bg-primary text-white flex items-center justify-center" style="width:44px;height:44px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $c['icon'] }}" /></svg></span>
+                            <div class="min-w-0">
+                                <div class="text-ink-3" style="font-size:14.4px;line-height:1.4;">{{ $c['label'] }}</div>
+                                <div class="text-ink font-medium break-words" style="font-size:17px;line-height:1.4;">
+                                    @if ($c['url'])
+                                        <a href="{{ $c['url'] }}" class="hover:text-primary">{!! str_replace('@', '@<wbr>', e($c['lines'][0])) !!}</a>
+                                    @else
+                                        @foreach ($c['lines'] as $line)<span class="block">{{ $line }}</span>@endforeach
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     @endforeach
                 </div>
 
                 @if ($people)
-                    <h3 class="font-heading font-bold text-primary uppercase mt-9 mb-3.5" style="font-size:15px;letter-spacing:0.04em;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
-                    <div class="border border-line">
+                    <h3 class="font-heading font-bold text-primary mt-9 mb-2" style="font-size:20px;line-height:1.3;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
+                    <ul class="list-none m-0 p-0">
                         @foreach ($people as $person)
-                            <div class="flex justify-between gap-4 border-b border-line-3" style="padding:15px 18px;">
+                            <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 border-t border-line-2 first:border-t-0" style="line-height:1.4;">
                                 <div>
-                                    <div class="font-semibold text-ink" style="font-size:14.5px;">{{ mikroloty_t($person['name']) }}</div>
-                                    @if (! empty($person['role']))<div class="text-ink-5" style="font-size:13px;">{{ mikroloty_t($person['role']) }}</div>@endif
+                                    <div class="font-semibold text-ink" style="font-size:17px;">{{ mikroloty_t($person['name']) }}</div>
+                                    @if (! empty($person['role']))<div class="text-ink-3" style="font-size:14.4px;">{{ mikroloty_t($person['role']) }}</div>@endif
                                 </div>
                                 @if (! empty($person['email']))
-                                    <a href="mailto:{{ $person['email'] }}" class="text-primary font-semibold self-center" style="font-size:13.5px;">{{ $person['email'] }}</a>
+                                    <a href="mailto:{{ $person['email'] }}" class="text-primary hover:underline break-all" style="font-size:15px;">{{ $person['email'] }}</a>
                                 @endif
-                            </div>
+                            </li>
                         @endforeach
-                    </div>
+                    </ul>
                 @endif
 
                 @if ($map)
-                    <div class="mt-7.5 border border-line overflow-hidden [&_iframe]:w-full [&_iframe]:block" style="aspect-ratio:16/9;">
+                    <div class="mt-7 overflow-hidden [&_iframe]:w-full [&_iframe]:block" style="aspect-ratio:16/9;">
                         {!! $map !!}
                     </div>
                 @endif
             </div>
 
             {{-- Form --}}
-            <div class="bg-surface border border-line" style="padding:clamp(28px,3.5vw,40px);">
-                <h2 class="font-heading font-bold text-primary m-0 mb-6" style="font-size:24px;">{{ __('Napisz do nas', 'mikroloty') }}</h2>
+            <div class="bg-surface" style="padding:30px clamp(16px,2vw,25px);">
+                <h2 class="section-title heading-line mb-[25px]">{{ __('Napisz do nas', 'mikroloty') }}</h2>
 
                 @if ($status === 'sent')
                     <div class="mb-5 border border-[var(--color-status-live)] text-[var(--color-status-live)] bg-white" style="padding:14px 16px;font-size:14px;">{{ __('Dziękujemy! Wiadomość została wysłana.', 'mikroloty') }}</div>
@@ -97,22 +104,22 @@
                     </div>
 
                     <div class="grid gap-[18px]" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
-                        <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:13px;">{{ __('Imię i nazwisko', 'mikroloty') }}
-                            <input type="text" name="name" required placeholder="Jan Kowalski" class="{{ $inputCls }}" style="{{ $inputStyle }}">
+                        <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Imię i nazwisko', 'mikroloty') }}
+                            <input type="text" name="name" required placeholder="Jan Kowalski" class="form-control">
                         </label>
-                        <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:13px;">{{ __('Adres e-mail', 'mikroloty') }}
-                            <input type="email" name="email" required placeholder="jan@example.com" class="{{ $inputCls }}" style="{{ $inputStyle }}">
+                        <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Adres e-mail', 'mikroloty') }}
+                            <input type="email" name="email" required placeholder="jan@example.com" class="form-control">
                         </label>
                     </div>
-                    <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:13px;">{{ __('Temat', 'mikroloty') }}
-                        <select name="subject" class="{{ $inputCls }}" style="{{ $inputStyle }}">
+                    <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Temat', 'mikroloty') }}
+                        <select name="subject" class="form-control">
                             @foreach ($topics as $t)<option>{{ $t }}</option>@endforeach
                         </select>
                     </label>
-                    <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:13px;">{{ __('Wiadomość', 'mikroloty') }}
-                        <textarea name="message" rows="6" required placeholder="{{ __('Twoja wiadomość...', 'mikroloty') }}" class="{{ $inputCls }}" style="{{ $inputStyle }}"></textarea>
+                    <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Wiadomość', 'mikroloty') }}
+                        <textarea name="message" rows="6" required placeholder="{{ __('Twoja wiadomość...', 'mikroloty') }}" class="form-control"></textarea>
                     </label>
-                    <label class="flex gap-2.5 items-start text-ink-3" style="font-size:12.5px;line-height:1.5;">
+                    <label class="flex gap-2.5 items-start text-ink-3" style="font-size:14.4px;line-height:1.4;">
                         <input type="checkbox" name="consent" required style="margin-top:3px;">
                         {{ __('Wyrażam zgodę na przetwarzanie danych w celu udzielenia odpowiedzi zgodnie z polityką prywatności.', 'mikroloty') }}
                     </label>

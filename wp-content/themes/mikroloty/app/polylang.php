@@ -26,6 +26,7 @@ add_filter('pll_get_post_types', function ($post_types, $is_settings) {
         'judge' => 'judge',
         'document' => 'document',
         'faq' => 'faq',
+        'album' => 'album',
     ]);
 }, 10, 2);
 

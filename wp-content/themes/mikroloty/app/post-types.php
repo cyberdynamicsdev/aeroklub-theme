@@ -8,6 +8,7 @@
  *  - athlete     — one post per national-squad athlete (Kadra list + profile)
  *  - document    — downloadable PDF files
  *  - faq         — questions and answers
+ *  - album       — photo gallery albums
  *  - news        — native WordPress posts + categories (Zawody / Kadra / Komisja / Szkolenie)
  *
  * Fields are provided by ACF Pro (see app/acf.php and the acf-json/ directory).
@@ -227,6 +228,43 @@ add_action('init', function () {
         'show_in_rest' => true,
     ]);
 }, 10);
+
+/**
+ * CPT: Album - photo gallery, one post per event. Newest first.
+ */
+add_action('init', function () {
+    register_post_type('album', [
+        'labels' => [
+            'name' => __('Galeria', 'mikroloty'),
+            'singular_name' => __('Album', 'mikroloty'),
+            'menu_name' => __('Galeria', 'mikroloty'),
+            'add_new' => __('Dodaj album', 'mikroloty'),
+            'add_new_item' => __('Dodaj nowy album', 'mikroloty'),
+            'edit_item' => __('Edytuj album', 'mikroloty'),
+            'view_item' => __('Zobacz album', 'mikroloty'),
+            'search_items' => __('Szukaj albumów', 'mikroloty'),
+            'not_found' => __('Nie znaleziono albumów', 'mikroloty'),
+            'all_items' => __('Wszystkie albumy', 'mikroloty'),
+            'archives' => __('Galeria', 'mikroloty'),
+        ],
+        'public' => true,
+        'has_archive' => true,
+        'menu_position' => 24,
+        'menu_icon' => 'dashicons-format-gallery',
+        'supports' => ['title', 'thumbnail', 'revisions'],
+        'rewrite' => ['slug' => 'galeria', 'with_front' => false],
+        'show_in_rest' => true,
+    ]);
+}, 10);
+
+/**
+ * Full rows of three albums per page.
+ */
+add_action('pre_get_posts', function (\WP_Query $query): void {
+    if (! is_admin() && $query->is_main_query() && $query->is_post_type_archive('album')) {
+        $query->set('posts_per_page', 12);
+    }
+});
 
 /**
  * Default news categories — created once, on theme activation.

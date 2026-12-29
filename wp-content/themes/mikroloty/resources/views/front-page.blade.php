@@ -20,8 +20,7 @@
         $heroCaption = mikroloty_t(get_field('hero_caption', 'option'));
 
 
-        $gallery = get_field('gallery', 'option') ?: [];
-        $galleryLink = get_field('gallery_link', 'option');
+        $albums = get_posts(['post_type' => 'album', 'posts_per_page' => 3, 'fields' => 'ids', 'suppress_filters' => false]);
 
 
         // Section headers (editable via theme options → Strona główna → Nagłówki sekcji)
@@ -168,20 +167,16 @@
     @endif
 
     {{-- ============ GALLERY ============ --}}
-    @if (! empty($gallery))
+    @if ($albums)
         <section id="gallery" class="section-y bg-white">
             <div class="container-site">
-                <x-section-head
-                    :title="$secGalleryTitle"
-                    :link="$galleryLink['url'] ?? null"
-                    :link-label="$galleryLink['title'] ?? ($galleryLink ? __('Wszystkie zdjęcia', 'mikroloty') : null)" />
-                <div class="grid gap-3" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;">
-                    @foreach (array_slice($gallery, 0, 5) as $i => $image)
-                        <div class="relative overflow-hidden bg-placeholder {{ $i === 0 ? 'col-span-2 row-span-2' : '' }}" style="aspect-ratio:1/1;">
-                            <img src="{{ $image['sizes']['large'] ?? $image['url'] }}" alt="{{ $image['alt'] ?: 'Galeria zawodów mikrolotowych' }}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
-                        </div>
+                <x-section-head :title="$secGalleryTitle" />
+                <div class="grid gap-5 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($albums as $albumId)
+                        <x-album-card :id="$albumId" />
                     @endforeach
                 </div>
+                <a href="{{ get_post_type_archive_link('album') }}" class="btn btn-quiet btn-icon mt-9" aria-label="{{ __('Wszystkie albumy', 'mikroloty') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{{ __('Wszystkie', 'mikroloty') }}</a>
             </div>
         </section>
     @endif

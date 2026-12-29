@@ -119,20 +119,60 @@ msgid "Brak zawodników do wyświetlenia."
 msgstr "No athletes to display."
 
 # --- Gallery ---
-msgid "Wszystkie zdjęcia"
-msgstr "All photos"
+msgid "Galeria"
+msgstr "Gallery"
+
+msgid "Wszystkie albumy"
+msgstr "All albums"
+
+msgid "Brak albumów do wyświetlenia."
+msgstr "No albums to display."
+
+msgid "Zdjęcia dodamy wkrótce."
+msgstr "Photos coming soon."
+
+msgid "Wróć do galerii"
+msgstr "Back to gallery"
+
+msgid "%1$s, zdjęcie %2$d"
+msgstr "%1$s, photo %2$d"
+
+msgid "Podgląd zdjęcia"
+msgstr "Photo preview"
+
+msgid "Zamknij"
+msgstr "Close"
+
+msgid "Poprzednie zdjęcie"
+msgstr "Previous photo"
+
+msgid "Następne zdjęcie"
+msgstr "Next photo"
 
 # --- Documents page ---
+msgid "Regulaminy"
+msgstr "Regulations"
+
+msgid "Przepisy sportowe"
+msgstr "Sporting rules"
+
+msgid "Formularze"
+msgstr "Forms"
+
+msgid "Katalogi konkurencji"
+msgstr "Task catalogues"
+
+msgid "Start w zawodach"
+msgstr "Competing"
+
+msgid "Nie znaleziono dokumentów."
+msgstr "No documents found."
+
+msgid "Brak dokumentów do wyświetlenia."
+msgstr "No documents to display."
+
 msgid "Szukaj dokumentu…"
 msgstr "Search documents…"
-
-msgid "Szukaj"
-msgstr "Search"
-
-msgid "dokument"
-msgid_plural "dokumentów"
-msgstr[0] "document"
-msgstr[1] "documents"
 
 # --- FAQ ---
 msgid "Nie znalazłeś odpowiedzi?"

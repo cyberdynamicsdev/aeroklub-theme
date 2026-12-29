@@ -8,7 +8,7 @@
 
     <x-page-header :title="$title" :crumbs="[['label' => __('Aktualności', 'mikroloty')]]" />
 
-    <section class="bg-white" style="padding-block:clamp(24px,3vw,32px) clamp(44px,6vw,72px);">
+    <section class="bg-white" style="padding-block:24px clamp(44px,6vw,72px);">
         <div class="container-site">
             @if (have_posts())
                 <div class="grid gap-5 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">

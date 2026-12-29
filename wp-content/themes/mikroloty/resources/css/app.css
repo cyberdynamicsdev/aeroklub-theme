@@ -85,6 +85,8 @@
     color: var(--color-primary);
   }
 
+  [x-cloak] { display: none !important; }
+
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
 }
@@ -176,6 +178,32 @@
   .btn-icon { padding-left: 10px; }
   .btn-icon svg { width: 17px; height: 17px; }
 
+  /* Nakładka kafelka albumu: równe 30% fioletu, jak w paralotniach. */
+  .album-overlay { background: rgba(47, 31, 132, 0.3); }
+
+  /* Powiększone zdjęcie w albumie */
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    background: rgba(20, 13, 56, 0.94);
+    color: #fff;
+  }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox-image {
+    position: absolute;
+    inset: 56px clamp(12px, 6vw, 84px);
+    width: calc(100% - 2 * clamp(12px, 6vw, 84px));
+    height: calc(100% - 112px);
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .lightbox-caption { position: absolute; inset: auto 64px 16px; margin: 0; text-align: center; font-size: 15px; pointer-events: none; }
+  .lightbox-btn { position: absolute; display: flex; padding: 10px; background: rgba(47, 31, 132, 0.7); color: #fff; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .lightbox-btn:hover { background: var(--color-accent); color: var(--color-primary); }
+
   /* Nakładka hero: najciemniej w lewym dolnym rogu, zanika ku prawemu górnemu.
      Na telefonie i tablecie mocniejsza, bo tytuł leży tam na jasnym niebie. */
   .hero-overlay {
@@ -257,15 +285,40 @@
     .primary-menu a { font-size: 15px; padding: 4px 0; }
   }
 
-  /* FAQ — wskaźnik +/− przy rozwijaniu (natywne <details>) */
-  .faq-toggle { transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  /* FAQ - wskaźnik +/- przy rozwijaniu (natywne <details>) */
+  .faq-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--color-line-2);
+    color: var(--color-primary);
+    font-size: 18px;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .faq-toggle::after { content: "+"; }
   details[open] .faq-toggle {
     background: var(--color-primary);
     color: #fff;
     border-color: var(--color-primary);
   }
   details[open] .faq-toggle::after { content: "−"; }
-  .faq-toggle::after { content: "+"; }
+
+  /* Pola formularza i wyszukiwarki */
+  .form-control {
+    width: 100%;
+    padding: 11px 14px;
+    background: #fff;
+    border: 1px solid var(--color-line-2);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .form-control:focus { outline: 2px solid var(--color-primary); outline-offset: -1px; }
 
   /* Treść z edytora Gutenberga — spójny wygląd .prose w barwach marki */
   .content .wp-block-file {

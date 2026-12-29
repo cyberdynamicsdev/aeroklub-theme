@@ -78,6 +78,7 @@ Klucze typów są angielskie; slugi URL — polskie (SEO).
 | `judge` | — | Kadra → Sędziowie | Sędzia zawodów (bez własnego archiwum) |
 | `document` | `/dokumenty/` | Dokumenty | Pliki PDF do pobrania |
 | `faq` | — | FAQ | Pytania i odpowiedzi |
+| `album` | `/galeria/` | Galeria | Album zdjęć (1 wpis = 1 wydarzenie) |
 | `post` (natywne) | `/aktualnosci/` | Wpisy | Aktualności + kategorie |
 
 ### Pola ACF (nazwy pól = angielskie)
@@ -91,6 +92,7 @@ Klucze typów są angielskie; slugi URL — polskie (SEO).
   przekierowuje na listę Kadry).
 - **document**: `file` (PDF), `category`, `year`, `description`.
 - **faq**: `group` (start/licenses/squad), `answer` (WYSIWYG). Pytanie = tytuł.
+- **album**: `photos` (galeria). Okładka = obraz wyróżniający, a bez niego pierwsze zdjęcie.
 
 - **Reprezentacja** to nie osobna lista: przy zawodniku zaznaczasz lata w polu
   `national_team_seasons`, niezależnie od lat w kadrze.
@@ -106,7 +108,7 @@ W panelu Sędziowie są podmenu pod „Kadra".
 
 ### Strony opcji (ACF Pro → menu „Ustawienia motywu")
 - **Strona główna** (`settings-homepage`): hero (obraz, tytuł, lead, 2 przyciski),
-  galeria.
+  nagłówki sekcji.
 - **Nagłówek i stopka** (`settings-header-footer`): pasek górny, opis/adres w stopce,
   kolumny linków, dolne linki, copyright.
 - **Kontakt** (`settings-contact`): adres, e-mail, telefon, kontakty tematyczne, mapa.
@@ -125,6 +127,8 @@ W panelu Sędziowie są podmenu pod „Kadra".
 | `single.blade.php` | Wpis: nagłówek, zdjęcie wiodące, treść, udostępnij, powiązane |
 | `archive-competition.blade.php` | Kalendarz zawodów (lista) |
 | `single-competition.blade.php` | Zawody: meta, treść, tabela wyników, dokumenty |
+| `archive-album.blade.php` | Galeria: lista albumów |
+| `single-album.blade.php` | Album: zdjęcia z powiększaniem |
 | `archive-athlete.blade.php` | Strona Kadra — bieżący rok (3 sekcje) + nawigacja lat |
 | `taxonomy-sezon.blade.php` | Strona Kadra dla konkretnego roku |
 | `partials/kadra-body.blade.php` | 3 sekcje kadry (reprezentacja/zawodnicy/sędziowie) |
@@ -133,7 +137,7 @@ W panelu Sędziowie są podmenu pod „Kadra".
 | `template-documents.blade.php` | Szablon „Dokumenty": grupy wg kategorii + wyszukiwarka |
 | `template-faq.blade.php` | Szablon „FAQ": grupy + rozwijane `<details>` |
 | `template-contact.blade.php` | Szablon „Kontakt": dane + formularz |
-| `components/` | `logo`, `page-header`, `section-head`, `competition-row`, `athlete-card`, `news-card`, `post-thumb` |
+| `components/` | `logo`, `page-header`, `section-head`, `competition-row`, `athlete-card`, `news-card`, `album-card`, `post-thumb` |
 | `partials/language-switcher.blade.php` | Przełącznik PL/EN (Polylang) |
 
 > **Uwaga o Blade:** w tej wersji Acorn nie mieszaj w jednym pliku formy
