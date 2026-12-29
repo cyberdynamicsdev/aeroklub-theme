@@ -20,8 +20,8 @@ msgstr "Finished"
 msgid "Kalendarz zawodów"
 msgstr "Competition calendar"
 
-msgid "Pełna lista zawodów mikrolotowych — terminy, miejsca i wyniki zakończonych rund."
-msgstr "The full microlight competition calendar — dates, venues and results of finished rounds."
+msgid "Pełna lista zawodów mikrolotowych - terminy, miejsca i wyniki zakończonych rund."
+msgstr "The full microlight competition calendar - dates, venues and results of finished rounds."
 
 msgid "Śledź na żywo"
 msgstr "Watch live"
@@ -52,6 +52,12 @@ msgstr "Back to calendar"
 
 msgid "Brak zawodów do wyświetlenia."
 msgstr "No competitions to display."
+
+msgid "Jutro"
+msgstr "Tomorrow"
+
+msgid "Za %d dni"
+msgstr "In %d days"
 
 msgid "Pełny kalendarz"
 msgstr "Full calendar"
@@ -84,6 +90,9 @@ msgstr "Read more"
 msgid "Wczytaj więcej aktualności"
 msgstr "Load more news"
 
+msgid "Wszystkie"
+msgstr "All"
+
 msgid "Wszystkie aktualności"
 msgstr "All news"
 
@@ -94,8 +103,8 @@ msgstr "No news to display."
 msgid "Kadra narodowa"
 msgstr "National squad"
 
-msgid "Zobacz pełną kadrę"
-msgstr "See full squad"
+msgid "Pełna kadra"
+msgstr "Full squad"
 
 msgid "Sezon:"
 msgstr "Season:"
@@ -129,8 +138,8 @@ msgstr[1] "documents"
 msgid "Nie znalazłeś odpowiedzi?"
 msgstr "Didn't find an answer?"
 
-msgid "Napisz do nas — chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym."
-msgstr "Write to us — we'll gladly help you take your first steps in microlight sport."
+msgid "Napisz do nas - chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym."
+msgstr "Write to us - we'll gladly help you take your first steps in microlight sport."
 
 msgid "Skontaktuj się"
 msgstr "Get in touch"

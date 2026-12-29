@@ -16,7 +16,7 @@
             "label": "E-mail ogólny",
             "name": "contact_email",
             "type": "text",
-            "default_value": "biuro@mikroloty.com"
+            "default_value": "komisja.mikrolotowa@aeroklubpolski.pl"
         },
         {
             "key": "field_contact_phone",

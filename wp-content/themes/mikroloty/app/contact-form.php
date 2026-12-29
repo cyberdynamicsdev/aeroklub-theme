@@ -44,7 +44,7 @@ function handle_contact(): void
     $body = sprintf(
         "Nowa wiadomość z formularza kontaktowego mikroloty.com\n\n".
         "Imię i nazwisko: %s\nE-mail: %s\nTemat: %s\n\nWiadomość:\n%s\n",
-        $name, $email, $subject ?: '—', $message
+        $name, $email, $subject ?: '-', $message
     );
 
     $headers = [

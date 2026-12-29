@@ -9,16 +9,16 @@
         : [];
 @endphp
 
-<div class="inline-flex border border-line-2 text-xs font-bold" style="margin-left:6px;">
+<div class="inline-flex border border-line-2 text-xs font-bold md:ml-1.5">
     @if (! empty($languages))
         @foreach ($languages as $lang)
             <a href="{{ $lang['url'] }}"
-               class="px-[13px] py-[6px] {{ $lang['current_lang'] ? 'bg-navy text-white' : 'text-ink-3' }}">
+               class="px-[13px] py-[6px] {{ $lang['current_lang'] ? 'bg-primary text-white' : 'text-ink-3' }}">
                 {{ strtoupper($lang['slug']) }}
             </a>
         @endforeach
     @else
-        <span class="px-[13px] py-[6px] bg-navy text-white">PL</span>
+        <span class="px-[13px] py-[6px] bg-primary text-white">PL</span>
         <span class="px-[13px] py-[6px] text-ink-3">EN</span>
     @endif
 </div>

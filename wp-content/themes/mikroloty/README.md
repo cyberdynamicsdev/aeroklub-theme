@@ -16,7 +16,7 @@ widoczne dla użytkownika, etykiety w panelu oraz slugi URL — po polsku.
 - Tailwind CSS v4 (konfiguracja w CSS — `resources/css/app.css`)
 - ACF Pro (własne pola i strony opcji)
 - Alpine.js (filtr zawodów, wyszukiwarka dokumentów)
-- Fonty **self-hostowane** (Archivo + IBM Plex Sans przez `@fontsource`) —
+- Fonty **self-hostowane** (Roboto Condensed przez `@fontsource`) —
   bez CDN Google (zgodność z RODO)
 
 ---
@@ -52,7 +52,7 @@ mikroloty/
 │   ├── group_athlete.json
 │   ├── group_document.json
 │   ├── group_faq.json
-│   ├── group_home.json     # opcje: Strona główna (hero, statystyki, galeria, CTA)
+│   ├── group_home.json     # opcje: Strona główna (hero, galeria)
 │   ├── group_layout.json   # opcje: Nagłówek i stopka
 │   └── group_contact.json  # opcje: Kontakt
 ├── resources/
@@ -106,7 +106,7 @@ W panelu Sędziowie i Reprezentacja są podmenu pod „Kadra".
 
 ### Strony opcji (ACF Pro → menu „Ustawienia motywu")
 - **Strona główna** (`settings-homepage`): hero (obraz, tytuł, lead, 2 przyciski),
-  statystyki, galeria, baner CTA.
+  galeria.
 - **Nagłówek i stopka** (`settings-header-footer`): pasek górny, opis/adres w stopce,
   kolumny linków, dolne linki, copyright.
 - **Kontakt** (`settings-contact`): adres, e-mail, telefon, kontakty tematyczne, mapa.
@@ -119,8 +119,8 @@ W panelu Sędziowie i Reprezentacja są podmenu pod „Kadra".
 |---|---|
 | `layouts/app.blade.php` | Główny layout (head, nav, main, footer) |
 | `sections/header.blade.php` | Pasek górny + sticky nav (logo, menu WP, przełącznik PL/EN) |
-| `sections/footer.blade.php` | Granatowa stopka z opcji ACF |
-| `front-page.blade.php` | Strona główna: hero+statystyki, zawody, aktualności, CTA, galeria, kadra |
+| `sections/footer.blade.php` | Fioletowa stopka z opcji ACF |
+| `front-page.blade.php` | Strona główna: hero, aktualności + kalendarz zawodów, kadra, galeria |
 | `index.blade.php` | Archiwum aktualności + filtr kategorii + paginacja |
 | `single.blade.php` | Wpis: nagłówek, zdjęcie wiodące, treść, udostępnij, powiązane |
 | `archive-competition.blade.php` | Kalendarz zawodów (lista) |
@@ -133,7 +133,7 @@ W panelu Sędziowie i Reprezentacja są podmenu pod „Kadra".
 | `template-documents.blade.php` | Szablon „Dokumenty": grupy wg kategorii + wyszukiwarka |
 | `template-faq.blade.php` | Szablon „FAQ": grupy + rozwijane `<details>` |
 | `template-contact.blade.php` | Szablon „Kontakt": dane + formularz |
-| `components/` | `logo`, `page-header`, `section-head`, `competition-card`, `athlete-card`, `news-card` |
+| `components/` | `logo`, `page-header`, `section-head`, `athlete-card`, `news-card`, `post-thumb` |
 | `partials/language-switcher.blade.php` | Przełącznik PL/EN (Polylang) |
 
 > **Uwaga o Blade:** w tej wersji Acorn nie mieszaj w jednym pliku formy
@@ -155,7 +155,7 @@ Dwie warstwy — wszystko da się zmienić bez dotykania kodu:
 
 1. **Treść i teksty sekcji → pola WP / ACF**
    - Wpisy, zawody, kadra, dokumenty, FAQ, strony — panel WP.
-   - Hero, statystyki, galeria, CTA, **nagłówki sekcji strony głównej**,
+   - Hero, galeria, **nagłówki sekcji strony głównej**,
      **wprowadzenia archiwów** → Ustawienia motywu → *Strona główna*.
    - Pasek górny, stopka, kontakt → Ustawienia motywu.
    - Menu, kategorie → panel WP.
@@ -185,7 +185,7 @@ Oparta na **Polylang** (darmowy). Motyw jest w pełni przygotowany:
 - **Mikrocopy UI** — angielskie tłumaczenie dołączone w
   `resources/lang/mikroloty-en_US.mo` (ładuje się dla wersji EN). Poprawki przez
   Loco Translate.
-- **Globalne teksty ACF** (hero, CTA, nagłówki sekcji, stopka, kontakt) są
+- **Globalne teksty ACF** (hero, nagłówki sekcji, stopka, kontakt) są
   rejestrowane jako stringi Polylang → tłumaczysz je w **Języki → Tłumaczenia
   ciągów** (grupa „Mikroloty").
 
@@ -208,7 +208,7 @@ Wszystkie kolory/fonty w `resources/css/app.css` (blok `@theme`). Zmiana tam
 propaguje się do utility Tailwinda **oraz** do edytora Gutenberga (przez
 `theme.json` generowany przy buildzie).
 
-- Granat `#0e1f42`, złoto `#f3c200`, styl instytucjonalny (ostre krawędzie,
+- Fiolet AP `#2f1f84`, żółty AP `#ffde00`, font Roboto Condensed, styl instytucjonalny (ostre krawędzie,
   płaskie, hover = zmiana koloru obramowania).
 
 ---

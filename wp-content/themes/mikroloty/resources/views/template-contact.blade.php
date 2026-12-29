@@ -8,10 +8,10 @@
     @php
         the_post();
         $title = get_the_title();
-        $lead = has_excerpt() ? get_the_excerpt() : 'Masz pytanie o zawody, licencje albo chcesz zacząć startować? Napisz do Komisji Mikrolotowej — odpowiadamy w ciągu kilku dni roboczych.';
+        $lead = has_excerpt() ? get_the_excerpt() : 'Masz pytanie o zawody, licencje albo chcesz zacząć startować? Napisz do Komisji Mikrolotowej - odpowiadamy w ciągu kilku dni roboczych.';
 
         $address = get_field('contact_address', 'option');
-        $email = get_field('contact_email', 'option') ?: 'biuro@mikroloty.com';
+        $email = get_field('contact_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
         $phone = get_field('contact_phone', 'option');
         $people = get_field('contact_people', 'option') ?: [];
         $map = get_field('contact_map', 'option');
@@ -41,13 +41,13 @@
 
             {{-- Info --}}
             <div>
-                <h2 class="font-heading font-extrabold text-navy m-0 mb-6 pb-3.5 border-b-2 border-navy" style="font-size:24px;">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
+                <h2 class="font-heading font-bold text-primary m-0 mb-6 heading-line" style="font-size:24px;">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
                 <div class="flex flex-col gap-[22px]">
                     @foreach ($info as $c)
                         <div class="flex gap-4 items-start">
-                            <span class="flex-shrink-0 bg-navy text-gold flex items-center justify-center font-heading font-bold" style="width:44px;height:44px;">{{ $c['icon'] }}</span>
+                            <span class="flex-shrink-0 bg-primary text-accent flex items-center justify-center font-heading font-bold" style="width:44px;height:44px;">{{ $c['icon'] }}</span>
                             <div>
-                                <div class="uppercase font-bold text-gold-dark mb-1" style="font-size:12px;letter-spacing:0.08em;">{{ $c['label'] }}</div>
+                                <div class="uppercase font-bold text-primary mb-1" style="font-size:12px;letter-spacing:0.08em;">{{ $c['label'] }}</div>
                                 <div class="text-ink" style="font-size:15.5px;line-height:1.5;">{{ $c['value'] }}</div>
                             </div>
                         </div>
@@ -55,7 +55,7 @@
                 </div>
 
                 @if ($people)
-                    <h3 class="font-heading font-bold text-navy uppercase mt-9 mb-3.5" style="font-size:15px;letter-spacing:0.04em;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
+                    <h3 class="font-heading font-bold text-primary uppercase mt-9 mb-3.5" style="font-size:15px;letter-spacing:0.04em;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
                     <div class="border border-line">
                         @foreach ($people as $person)
                             <div class="flex justify-between gap-4 border-b border-line-3" style="padding:15px 18px;">
@@ -64,7 +64,7 @@
                                     @if (! empty($person['role']))<div class="text-ink-5" style="font-size:13px;">{{ mikroloty_t($person['role']) }}</div>@endif
                                 </div>
                                 @if (! empty($person['email']))
-                                    <a href="mailto:{{ $person['email'] }}" class="text-navy font-semibold self-center" style="font-size:13.5px;">{{ $person['email'] }}</a>
+                                    <a href="mailto:{{ $person['email'] }}" class="text-primary font-semibold self-center" style="font-size:13.5px;">{{ $person['email'] }}</a>
                                 @endif
                             </div>
                         @endforeach
@@ -80,12 +80,12 @@
 
             {{-- Form --}}
             <div class="bg-surface border border-line" style="padding:clamp(28px,3.5vw,40px);">
-                <h2 class="font-heading font-extrabold text-navy m-0 mb-6" style="font-size:24px;">{{ __('Napisz do nas', 'mikroloty') }}</h2>
+                <h2 class="font-heading font-bold text-primary m-0 mb-6" style="font-size:24px;">{{ __('Napisz do nas', 'mikroloty') }}</h2>
 
                 @if ($status === 'sent')
                     <div class="mb-5 border border-[var(--color-status-live)] text-[var(--color-status-live)] bg-white" style="padding:14px 16px;font-size:14px;">{{ __('Dziękujemy! Wiadomość została wysłana.', 'mikroloty') }}</div>
                 @elseif ($status === 'error')
-                    <div class="mb-5 border border-[#c0392b] text-[#c0392b] bg-white" style="padding:14px 16px;font-size:14px;">{{ __('Nie udało się wysłać wiadomości. Sprawdź pola i spróbuj ponownie.', 'mikroloty') }}</div>
+                    <div class="mb-5 border border-error text-error bg-white" style="padding:14px 16px;font-size:14px;">{{ __('Nie udało się wysłać wiadomości. Sprawdź pola i spróbuj ponownie.', 'mikroloty') }}</div>
                 @endif
 
                 <form action="{{ esc_url(admin_url('admin-post.php')) }}" method="post" class="flex flex-col gap-[18px]">
@@ -116,7 +116,7 @@
                         <input type="checkbox" name="consent" required style="margin-top:3px;">
                         {{ __('Wyrażam zgodę na przetwarzanie danych w celu udzielenia odpowiedzi zgodnie z polityką prywatności.', 'mikroloty') }}
                     </label>
-                    <button type="submit" class="btn text-white bg-navy hover:bg-navy-light self-start" style="border:none;">{{ __('Wyślij wiadomość', 'mikroloty') }}</button>
+                    <button type="submit" class="btn btn-primary self-start">{{ __('Wyślij wiadomość', 'mikroloty') }}</button>
                 </form>
             </div>
         </div>

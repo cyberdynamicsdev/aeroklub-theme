@@ -40,7 +40,7 @@ if (! function_exists('mikroloty_month_abbr')) {
 if (! function_exists('mikroloty_date_range')) {
     /**
      * Formats a competition date range from ACF fields (Ymd format).
-     * Examples: "18–20 lipca 2026", "28 czerwca – 2 lipca 2026", "5 września 2026".
+     * Examples: "18-20 lipca 2026", "28 czerwca - 2 lipca 2026", "5 września 2026".
      */
     function mikroloty_date_range($start, $end = null): string
     {
@@ -63,19 +63,19 @@ if (! function_exists('mikroloty_date_range')) {
             return sprintf('%d %s %s', $day($ds), $month($ds), $year($ds));
         }
 
-        // Same month and year: "18–20 lipca 2026"
+        // Same month and year: "18-20 lipca 2026"
         if ($ds->format('Ym') === $de->format('Ym')) {
-            return sprintf('%d–%d %s %s', $day($ds), $day($de), $month($de), $year($de));
+            return sprintf('%d-%d %s %s', $day($ds), $day($de), $month($de), $year($de));
         }
 
-        // Same year, different months: "28 czerwca – 2 lipca 2026"
+        // Same year, different months: "28 czerwca - 2 lipca 2026"
         if ($ds->format('Y') === $de->format('Y')) {
-            return sprintf('%d %s – %d %s %s', $day($ds), $month($ds), $day($de), $month($de), $year($de));
+            return sprintf('%d %s - %d %s %s', $day($ds), $month($ds), $day($de), $month($de), $year($de));
         }
 
         // Different years
         return sprintf(
-            '%d %s %s – %d %s %s',
+            '%d %s %s - %d %s %s',
             $day($ds), $month($ds), $year($ds),
             $day($de), $month($de), $year($de)
         );
@@ -93,17 +93,65 @@ if (! function_exists('mikroloty_competition_status')) {
         return match ($status) {
             'ongoing' => [
                 'label' => __('W trakcie', 'mikroloty'),
-                'classes' => 'bg-[var(--color-status-live)] text-white',
+                'classes' => 'bg-accent text-primary',
             ],
             'finished' => [
                 'label' => __('Zakończone', 'mikroloty'),
-                'classes' => 'bg-navy text-onnavy-2',
+                'classes' => 'bg-primary text-onprimary-2',
             ],
             default => [
                 'label' => __('Planowane', 'mikroloty'),
-                'classes' => 'bg-white text-navy border border-line-2',
+                'classes' => 'bg-white text-primary border border-line-2',
             ],
         };
+    }
+}
+
+if (! function_exists('mikroloty_competition_state')) {
+    /**
+     * Status from the panel, except that "planned" becomes "ongoing" by itself
+     * between the start and end dates.
+     */
+    function mikroloty_competition_state(int $postId): string
+    {
+        $status = (string) get_post_meta($postId, 'status', true);
+        $start = (string) get_post_meta($postId, 'start_date', true);
+        $end = (string) get_post_meta($postId, 'end_date', true) ?: $start;
+        $today = current_time('Ymd');
+
+        return $status === 'planned' && $start && $start <= $today && $today <= $end ? 'ongoing' : $status;
+    }
+}
+
+if (! function_exists('mikroloty_competition_badge')) {
+    /**
+     * Calendar label: "ongoing", or a countdown in the last 14 days before the
+     * start. In season there is an event about every two weeks, so usually only
+     * the nearest one is marked. Null = no label.
+     *
+     * @return array{label: string, classes: string}|null
+     */
+    function mikroloty_competition_badge(int $postId, int $maxDays = 14): ?array
+    {
+        $state = mikroloty_competition_state($postId);
+        if ($state === 'ongoing') {
+            return mikroloty_competition_status($state);
+        }
+
+        $start = \DateTime::createFromFormat('!Ymd', (string) get_post_meta($postId, 'start_date', true));
+        if ($state !== 'planned' || ! $start) {
+            return null;
+        }
+
+        $days = (int) \DateTime::createFromFormat('!Ymd', current_time('Ymd'))->diff($start)->format('%r%a');
+        if ($days < 1 || $days > $maxDays) {
+            return null;
+        }
+
+        return [
+            'label' => $days === 1 ? __('Jutro', 'mikroloty') : sprintf(__('Za %d dni', 'mikroloty'), $days),
+            'classes' => 'text-primary border-primary',
+        ];
     }
 }
 
@@ -158,5 +206,35 @@ if (! function_exists('mikroloty_reading_time')) {
         $words = str_word_count(wp_strip_all_tags((string) $content));
 
         return max(1, (int) ceil($words / 200));
+    }
+}
+
+if (! function_exists('mikroloty_news_url')) {
+    /**
+     * URL of the news list. Null when no posts page is set: get_permalink(0)
+     * would silently return the current post instead.
+     */
+    function mikroloty_news_url(): ?string
+    {
+        $page = get_option('show_on_front') === 'page' ? (int) get_option('page_for_posts') : 0;
+
+        return $page ? (get_permalink($page) ?: null) : null;
+    }
+}
+
+if (! function_exists('mikroloty_post_category')) {
+    /**
+     * Name of the post's first real category; WordPress's default
+     * "Uncategorized" is skipped.
+     */
+    function mikroloty_post_category(int $postId): string
+    {
+        foreach (get_the_category($postId) as $category) {
+            if (! in_array($category->slug, ['uncategorized', 'bez-kategorii'], true)) {
+                return $category->name;
+            }
+        }
+
+        return '';
     }
 }

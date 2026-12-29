@@ -6,7 +6,7 @@
         $baseUrl = $postsPage ? get_permalink($postsPage) : home_url('/');
         $title = is_category() ? single_cat_title('', false) : ($postsPage ? get_the_title($postsPage) : 'Aktualności');
         $lead = $postsPage ? get_the_excerpt($postsPage) : '';
-        $lead = $lead ?: 'Najnowsze informacje z życia Komisji Mikrolotowej — relacje z zawodów, komunikaty kadry oraz sprawy organizacyjne i sportowe.';
+        $lead = $lead ?: 'Najnowsze informacje z życia Komisji Mikrolotowej - relacje z zawodów, komunikaty kadry oraz sprawy organizacyjne i sportowe.';
 
         $filters = [['label' => 'Wszystkie', 'url' => $baseUrl, 'active' => ! is_category()]];
         foreach (['zawody', 'kadra', 'komisja', 'szkolenie'] as $slug) {
@@ -28,8 +28,8 @@
         <div class="container-site flex gap-1.5 overflow-x-auto">
             @foreach ($filters as $f)
                 <a href="{{ $f['url'] }}"
-                   class="font-semibold whitespace-nowrap transition-colors {{ $f['active'] ? 'text-navy' : 'text-ink-3 hover:text-navy' }}"
-                   style="font-size:13.5px;letter-spacing:0.03em;padding:16px 18px;{{ $f['active'] ? 'box-shadow:inset 0 -3px 0 var(--color-gold);' : '' }}">{{ $f['label'] }}</a>
+                   class="font-semibold whitespace-nowrap transition-colors {{ $f['active'] ? 'text-primary' : 'text-ink-3 hover:text-primary' }}"
+                   style="font-size:13.5px;letter-spacing:0.03em;padding:16px 18px;{{ $f['active'] ? 'box-shadow:inset 0 -3px 0 var(--color-accent);' : '' }}">{{ $f['label'] }}</a>
             @endforeach
         </div>
     </div>

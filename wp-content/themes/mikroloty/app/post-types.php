@@ -44,6 +44,36 @@ add_action('init', function () {
 }, 10);
 
 /**
+ * Competition archive order: ongoing and upcoming first (nearest on top), then
+ * past ones (latest on top), undated last. Done in SQL so that it also holds
+ * across pages.
+ */
+add_filter('posts_clauses', function (array $clauses, \WP_Query $query): array {
+    if (is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive('competition')) {
+        return $clauses;
+    }
+
+    global $wpdb;
+
+    foreach (['start' => 'start_date', 'end' => 'end_date', 'status' => 'status'] as $alias => $key) {
+        $clauses['join'] .= $wpdb->prepare(
+            " LEFT JOIN {$wpdb->postmeta} AS comp_{$alias} ON comp_{$alias}.post_id = {$wpdb->posts}.ID AND comp_{$alias}.meta_key = %s",
+            $key
+        );
+    }
+
+    $start = "COALESCE(comp_start.meta_value, '')";
+    $end = "COALESCE(NULLIF(comp_end.meta_value, ''), {$start})";
+    $status = "COALESCE(comp_status.meta_value, '')";
+    $past = $wpdb->prepare("({$status} = 'finished' OR ({$status} <> 'ongoing' AND {$end} < %s))", current_time('Ymd'));
+
+    $clauses['groupby'] = "{$wpdb->posts}.ID";
+    $clauses['orderby'] = "({$start} = '') ASC, {$past} ASC, CASE WHEN {$past} THEN '' ELSE {$start} END ASC, {$start} DESC, {$wpdb->posts}.ID DESC";
+
+    return $clauses;
+}, 10, 2);
+
+/**
  * People CPTs shown together on one "Kadra" page (per season):
  *  - national_team — away team for the FAI world championships (shown if any)
  *  - athlete       — national squad members

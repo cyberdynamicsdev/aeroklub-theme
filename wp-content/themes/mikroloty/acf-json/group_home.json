@@ -18,20 +18,13 @@
             "library": "all"
         },
         {
-            "key": "field_home_hero_eyebrow",
-            "label": "Etykieta (eyebrow)",
-            "name": "hero_eyebrow",
-            "type": "text",
-            "default_value": "Sport lotniczy · klasa mikrolotowa"
-        },
-        {
             "key": "field_home_hero_title",
             "label": "Tytuł",
             "name": "hero_title",
             "type": "textarea",
             "rows": 2,
             "new_lines": "br",
-            "default_value": "Lataj, rywalizuj, reprezentuj Polskę."
+            "default_value": "Komisja Mikrolotowa<br>Aeroklubu Polskiego"
         },
         {
             "key": "field_home_hero_lead",
@@ -45,7 +38,7 @@
             "label": "Przycisk 1 — tekst",
             "name": "hero_btn1_label",
             "type": "text",
-            "default_value": "Nadchodzące zawody"
+            "default_value": "Jak zacząć startować"
         },
         {
             "key": "field_home_hero_btn1_link",
@@ -59,7 +52,7 @@
             "label": "Przycisk 2 — tekst",
             "name": "hero_btn2_label",
             "type": "text",
-            "default_value": "Jak zacząć startować"
+            "default_value": "Kalendarz zawodów"
         },
         {
             "key": "field_home_hero_btn2_link",
@@ -73,39 +66,6 @@
             "label": "Podpis zdjęcia",
             "name": "hero_caption",
             "type": "text"
-        },
-        {
-            "key": "field_home_tab_stats",
-            "label": "Statystyki",
-            "type": "tab",
-            "placement": "top"
-        },
-        {
-            "key": "field_home_stats",
-            "label": "Pasek statystyk",
-            "name": "stats",
-            "type": "repeater",
-            "layout": "table",
-            "max": 4,
-            "button_label": "Dodaj statystykę",
-            "sub_fields": [
-                {
-                    "key": "field_home_stat_value",
-                    "label": "Wartość",
-                    "name": "value",
-                    "type": "text",
-                    "required": 1,
-                    "placeholder": "14"
-                },
-                {
-                    "key": "field_home_stat_label",
-                    "label": "Opis",
-                    "name": "label",
-                    "type": "text",
-                    "required": 1,
-                    "placeholder": "zawodów w sezonie"
-                }
-            ]
         },
         {
             "key": "field_home_tab_gallery",
@@ -131,106 +91,38 @@
             "return_format": "array"
         },
         {
-            "key": "field_home_tab_cta",
-            "label": "Baner CTA",
-            "type": "tab",
-            "placement": "top"
-        },
-        {
-            "key": "field_home_cta_eyebrow",
-            "label": "Etykieta (eyebrow)",
-            "name": "cta_eyebrow",
-            "type": "text",
-            "default_value": "Dołącz do sportu"
-        },
-        {
-            "key": "field_home_cta_title",
-            "label": "Tytuł",
-            "name": "cta_title",
-            "type": "text"
-        },
-        {
-            "key": "field_home_cta_text",
-            "label": "Tekst",
-            "name": "cta_text",
-            "type": "textarea",
-            "rows": 3
-        },
-        {
-            "key": "field_home_cta_btn_label",
-            "label": "Przycisk — tekst",
-            "name": "cta_btn_label",
-            "type": "text",
-            "default_value": "Dowiedz się jak zacząć"
-        },
-        {
-            "key": "field_home_cta_btn_link",
-            "label": "Przycisk — odnośnik",
-            "name": "cta_btn_link",
-            "type": "link",
-            "return_format": "array"
-        },
-        {
             "key": "field_home_tab_headers",
             "label": "Nagłówki sekcji",
             "type": "tab",
             "placement": "top"
         },
         {
-            "key": "field_home_sec_comp_eyebrow",
-            "label": "Zawody — etykieta",
-            "name": "sec_comp_eyebrow",
-            "type": "text",
-            "default_value": "Kalendarz sportowy"
-        },
-        {
             "key": "field_home_sec_comp_title",
             "label": "Zawody — tytuł",
             "name": "sec_comp_title",
             "type": "text",
-            "default_value": "Nadchodzące zawody"
-        },
-        {
-            "key": "field_home_sec_news_eyebrow",
-            "label": "Aktualności — etykieta",
-            "name": "sec_news_eyebrow",
-            "type": "text",
-            "default_value": "Z życia komisji"
+            "default_value": "Kalendarz zawodów"
         },
         {
             "key": "field_home_sec_news_title",
             "label": "Aktualności — tytuł",
             "name": "sec_news_title",
             "type": "text",
-            "default_value": "Ostatnie aktualności"
-        },
-        {
-            "key": "field_home_sec_gallery_eyebrow",
-            "label": "Galeria — etykieta",
-            "name": "sec_gallery_eyebrow",
-            "type": "text",
-            "default_value": "Fotorelacje z zawodów"
+            "default_value": "Aktualności"
         },
         {
             "key": "field_home_sec_gallery_title",
             "label": "Galeria — tytuł",
             "name": "sec_gallery_title",
             "type": "text",
-            "default_value": "Galeria zawodów"
-        },
-        {
-            "key": "field_home_sec_squad_eyebrow",
-            "label": "Kadra — etykieta (rok dopisze się automatycznie)",
-            "name": "sec_squad_eyebrow",
-            "type": "text",
-            "default_value": "Sezon"
+            "default_value": "Galeria"
         },
         {
             "key": "field_home_sec_squad_title",
             "label": "Kadra — tytuł",
             "name": "sec_squad_title",
             "type": "text",
-            "default_value": "Aktualna kadra narodowa"
+            "default_value": "Kadra narodowa"
         },
         {
             "key": "field_home_tab_archives",
@@ -251,7 +143,7 @@
             "name": "archive_comp_lead",
             "type": "textarea",
             "rows": 2,
-            "default_value": "Pełna lista zawodów mikrolotowych — terminy, miejsca i wyniki zakończonych rund."
+            "default_value": "Pełna lista zawodów mikrolotowych - terminy, miejsca i wyniki zakończonych rund."
         },
         {
             "key": "field_home_archive_squad_lead",

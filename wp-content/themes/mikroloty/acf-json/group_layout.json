@@ -9,31 +9,39 @@
             "placement": "top"
         },
         {
-            "key": "field_layout_bar_text",
-            "label": "Tekst po lewej",
-            "name": "bar_text",
+            "key": "field_layout_bar_phone",
+            "label": "Telefon",
+            "name": "bar_phone",
             "type": "text",
-            "default_value": "Komisja Mikrolotowa · Aeroklub Polski"
+            "default_value": "22 55 67 300"
         },
         {
             "key": "field_layout_bar_email",
             "label": "E-mail",
             "name": "bar_email",
             "type": "text",
-            "default_value": "biuro@mikroloty.com"
+            "default_value": "komisja.mikrolotowa@aeroklubpolski.pl"
         },
         {
             "key": "field_layout_bar_link_label",
             "label": "Link — tekst",
             "name": "bar_link_label",
             "type": "text",
-            "default_value": "Portal Informacyjny AP"
+            "default_value": "Portal Informacyjny Aeroklubu Polskiego"
         },
         {
             "key": "field_layout_bar_link_url",
             "label": "Link — adres",
             "name": "bar_link_url",
-            "type": "url"
+            "type": "url",
+            "default_value": "https://piap.aeroklub-polski.pl/"
+        },
+        {
+            "key": "field_layout_bar_facebook_url",
+            "label": "Facebook — adres",
+            "name": "bar_facebook_url",
+            "type": "url",
+            "instructions": "Link ukrywa się, gdy pole jest puste."
         },
         {
             "key": "field_layout_tab_footer",
@@ -47,7 +55,7 @@
             "name": "footer_description",
             "type": "textarea",
             "rows": 3,
-            "default_value": "Komisja Mikrolotowa Aeroklubu Polskiego — organizacja sportu mikrolotowego w Polsce."
+            "default_value": "Komisja Mikrolotowa Aeroklubu Polskiego - organizacja sportu mikrolotowego w Polsce."
         },
         {
             "key": "field_layout_footer_address",
@@ -130,7 +138,7 @@
             "label": "Copyright",
             "name": "footer_copyright",
             "type": "text",
-            "default_value": "© 1999–2026 Aeroklub Polski. Wszelkie prawa zastrzeżone."
+            "default_value": "© 1999-2026 Aeroklub Polski. Wszelkie prawa zastrzeżone."
         }
     ],
     "location": [

@@ -1,8 +1,7 @@
 @import "tailwindcss" theme(static);
 
-/* Fonty self-hostowane (RODO — bez CDN Google). Archivo = nagłówki/liczby/etykiety, IBM Plex Sans = tekst/UI. */
-@import "@fontsource-variable/archivo";
-@import "@fontsource-variable/ibm-plex-sans";
+/* Font self-hostowany (RODO — bez CDN Google). Roboto Condensed = wspólny font sekcji Aeroklubu Polskiego. */
+@import "@fontsource-variable/roboto-condensed";
 
 /* Style dla treści z edytora Gutenberg (klasa .prose). */
 @plugin "@tailwindcss/typography";
@@ -13,49 +12,51 @@
 
 /*
 |--------------------------------------------------------------------------
-| Design tokens (wiążące — z handoffu Claude Design)
+| Design tokens (branding Aeroklubu Polskiego)
 |--------------------------------------------------------------------------
-| Wygląd instytucjonalny: ostre krawędzie, płaskie, granat + złoto.
-| Nazwy semantyczne → utility w Tailwind (bg-navy, text-gold, border-line…).
+| Wzór: sekcje paralotnie i modelarstwo. Ostre krawędzie, płasko, fiolet + żółty.
+| Nazwy semantyczne → utility w Tailwind (bg-primary, text-accent, border-line…).
 */
 @theme {
-  /* Granat */
-  --color-navy: #0e1f42;
-  --color-navy-light: #16294a;
-  --color-navy-dark: #0a1630;
+  /* Fiolet AP */
+  --color-primary: #2f1f84;
+  --color-primary-light: #3d2ba0;
+  --color-primary-dark: #21155e;
 
-  /* Złoto (akcent / CTA) */
-  --color-gold: #f3c200;
-  --color-gold-hover: #ffd633;
-  --color-gold-dark: #b58a00;
+  /* Żółty AP (akcent / CTA) — tylko na fiolecie lub jako tło; nieczytelny jako tekst na bieli */
+  --color-accent: #ffde00;
+  --color-accent-hover: #ffe94d;
 
   /* Tekst na jasnym tle */
-  --color-ink: #1a2233;
-  --color-ink-2: #33405c;
-  --color-ink-3: #57627a;
-  --color-ink-4: #7c88a3;
-  --color-ink-5: #8792a8;
+  --color-ink: #4a4a4a;
+  --color-ink-2: #5a5a5a;
+  --color-ink-3: #676767;
+  --color-ink-4: #828282;
+  --color-ink-5: #999999;
 
   /* Tła i powierzchnie */
-  --color-surface: #f3f4f6;
-  --color-placeholder: #e6e9ef;
+  --color-surface: #f7f7f7;
+  --color-placeholder: #eeeeee;
 
   /* Obramowania */
-  --color-line: #dfe3ea;
-  --color-line-2: #cfd6e2;
-  --color-line-3: #eef1f5;
+  --color-line: #eeeeee;
+  --color-line-2: #dddddd;
+  --color-line-3: #f7f7f7;
 
-  /* Tekst na granacie */
-  --color-onnavy: #c1cbe0;
-  --color-onnavy-2: #9fb0d0;
-  --color-onnavy-3: #8797b8;
+  /* Tekst na fiolecie */
+  --color-onprimary: #d8d3f0;
+  --color-onprimary-2: #bdb6e3;
+  --color-onprimary-3: #a69dd8;
+
+  /* Błąd formularza */
+  --color-error: #b82105;
 
   /* Status zawodów */
   --color-status-live: #0a7a3f;
 
   /* Typografia */
-  --font-heading: "Archivo Variable", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-heading: "Roboto Condensed Variable", system-ui, sans-serif;
+  --font-body: "Roboto Condensed Variable", system-ui, sans-serif;
 
   /* Kontener */
   --container-site: 1240px;
@@ -80,8 +81,8 @@
   }
 
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-navy);
+    background: var(--color-accent);
+    color: var(--color-primary);
   }
 
   summary { list-style: none; }
@@ -107,28 +108,22 @@
     padding-block: clamp(56px, 8vw, 92px);
   }
 
-  /* Eyebrow — mała etykieta UPPERCASE nad nagłówkiem sekcji */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-gold-dark);
+  /* Krótka żółta linia pod nagłówkiem — wymiary jak w paralotniach (80 × 2 px, 13 px odstępu) */
+  .heading-line {
+    position: relative;
+    padding-bottom: 15px;
   }
-  .eyebrow--onnavy { color: var(--color-gold); }
-  .eyebrow::before {
+  .heading-line::after {
     content: "";
-    width: 34px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
     height: 2px;
-    background: var(--color-gold);
-    display: inline-block;
-    flex: none;
+    background: var(--color-accent);
   }
 
-  /* Nagłówek sekcji z grubą granatową linią pod spodem */
+  /* Nagłówek sekcji: tytuł + opcjonalny link po prawej */
   .section-head {
     display: flex;
     flex-wrap: wrap;
@@ -136,16 +131,13 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 40px;
-    padding-bottom: 18px;
-    border-bottom: 2px solid var(--color-navy);
   }
   .section-title {
     font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: clamp(26px, 3.6vw, 38px);
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 30px);
     margin: 0;
-    color: var(--color-navy);
+    color: var(--color-primary);
   }
 
   /* Link "więcej →" przy nagłówku sekcji */
@@ -154,49 +146,88 @@
     font-size: 13px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-navy);
+    color: var(--color-primary);
   }
 
-  /* Przyciski — płaskie, prostokątne, UPPERCASE */
+  /* Przyciski — krój jak w sekcjach AP; kolory własne, bo paralotnie i modelarstwo się różnią */
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.03em;
+    justify-content: center;
+    gap: 0.5em;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
     text-transform: uppercase;
-    padding: 16px 28px;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    padding: 7px 18px;
+    transition: all 0.2s ease;
     cursor: pointer;
   }
-  .btn-gold {
-    background: var(--color-gold);
-    color: var(--color-navy);
-  }
-  .btn-gold:hover { background: var(--color-gold-hover); }
+  .btn:hover,
+  .btn:focus { background: var(--color-primary); color: #fff; }
+  .btn-primary { background: var(--color-accent); color: #000; }
+  .btn-secondary { background: var(--color-placeholder); color: var(--color-ink); }
+  /* Zwykła nawigacja („Wszystkie”, „Szczegóły”). Żółty .btn-primary zostaje dla najważniejszych akcji. Szary jak w paralotniach (#999). */
+  .btn-quiet { background: var(--color-ink-5); color: #fff; transition-duration: 0.3s; }
+  .btn-quiet:hover,
+  .btn-quiet:focus { background: var(--color-accent); color: var(--color-primary); }
 
-  .btn-outline {
-    background: transparent;
-    color: var(--color-navy);
-    border: 1.5px solid var(--color-navy);
-  }
-  .btn-outline:hover { background: var(--color-navy); color: #fff; }
+  /* Przycisk z ikoną „+” po lewej */
+  .btn-icon { padding-left: 10px; }
+  .btn-icon svg { width: 17px; height: 17px; }
 
-  .btn-outline-light {
-    background: transparent;
-    color: #fff;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
-  }
-  .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); }
-
-  /* Karta — obrys, ostre krawędzie, hover = granatowe obramowanie */
+  /* Karta — obrys, ostre krawędzie, hover = fioletowe obramowanie */
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
     transition: border-color 0.18s;
   }
-  .card:hover { border-color: var(--color-navy); }
+  .card:hover { border-color: var(--color-primary); }
+
+  /* Nakładka hero: najciemniej w lewym dolnym rogu, zanika ku prawemu górnemu.
+     Na telefonie i tablecie mocniejsza, bo tytuł leży tam na jasnym niebie. */
+  .hero-overlay {
+    background: linear-gradient(to top right, rgba(34, 34, 34, 0.9) 0%, rgba(34, 34, 34, 0.7) 50%, rgba(34, 34, 34, 0) 100%);
+  }
+  @media (min-width: 1024px) {
+    .hero-overlay {
+      background: linear-gradient(to top right, rgba(34, 34, 34, 0.9) 0%, rgba(34, 34, 34, 0.5) 40%, rgba(34, 34, 34, 0) 70%);
+    }
+  }
+
+  /* Panel strony głównej jak w paralotniach: szary box, przycisk przy dolnej krawędzi */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px clamp(16px, 2vw, 25px) 0;
+    background: var(--color-surface);
+  }
+  .panel > .section-title { margin-bottom: 25px; }
+  .panel-btn { align-self: flex-start; margin-top: auto; }
+  .panel > :nth-last-child(2) { margin-bottom: 28px; }
+
+  /* Etykieta w linii z nazwą zawodów. Całe piksele i stała ramka = równa wysokość każdej wersji;
+     2px nad linią bazową wyrównuje środek jej liter do środka liter nazwy (17px). */
+  .title-badge {
+    display: inline-block;
+    vertical-align: 2px;
+    margin-left: 6px;
+    padding: 0 7px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Tekst na zdjęciu głównej aktualności — fiolet AP jak w paralotniach; gradient rośnie razem z tekstem, więc zawsze jest czytelny */
+  .news-overlay {
+    padding: 72px 24px 24px;
+    background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 88%, transparent) 0, color-mix(in srgb, var(--color-primary) 66%, transparent) calc(100% - 72px), transparent 100%);
+  }
 
   /* Menu główne (wp_nav_menu → primary_navigation) */
   .primary-menu {
@@ -211,11 +242,10 @@
   }
   .primary-menu a {
     display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    font-size: 17px;
+    font-weight: 400;
     text-transform: uppercase;
-    color: #3a465f;
+    color: var(--color-ink);
     white-space: nowrap;
     padding: 8px 0;
     border-bottom: 2px solid transparent;
@@ -226,16 +256,21 @@
   .primary-menu .current-menu-parent > a,
   .primary-menu .current-menu-ancestor > a,
   .primary-menu .current_page_item > a {
-    color: var(--color-navy);
-    border-bottom-color: var(--color-gold);
+    color: var(--color-primary);
+    border-bottom-color: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .primary-menu { justify-content: flex-start; }
+    .primary-menu a { font-size: 15px; padding: 4px 0; }
   }
 
   /* FAQ — wskaźnik +/− przy rozwijaniu (natywne <details>) */
   .faq-toggle { transition: background 0.15s, color 0.15s, border-color 0.15s; }
   details[open] .faq-toggle {
-    background: var(--color-navy);
+    background: var(--color-primary);
     color: #fff;
-    border-color: var(--color-navy);
+    border-color: var(--color-primary);
   }
   details[open] .faq-toggle::after { content: "−"; }
   .faq-toggle::after { content: "+"; }
@@ -250,4 +285,10 @@
     border: 1px solid var(--color-line);
     margin-block: 16px;
   }
+}
+
+/* Poza warstwami, żeby wygrać z domyślną paletą pluginu typography. */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
 }

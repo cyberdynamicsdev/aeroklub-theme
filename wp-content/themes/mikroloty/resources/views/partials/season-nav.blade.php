@@ -18,7 +18,7 @@
             @foreach ($seasons as $season)
                 @php $active = $season->term_id === $activeTermId; @endphp
                 <a href="{{ get_term_link($season) }}"
-                   class="border font-semibold transition-colors {{ $active ? 'bg-navy text-white border-navy' : 'border-line-2 text-ink-2 hover:border-navy' }}"
+                   class="border font-semibold transition-colors {{ $active ? 'bg-primary text-white border-primary' : 'border-line-2 text-ink-2 hover:border-primary' }}"
                    style="font-size:13px;letter-spacing:0.03em;padding:8px 16px;">{{ $season->name }}</a>
             @endforeach
         </div>

@@ -1,29 +1,45 @@
 @php
-    $barText = mikroloty_t(get_field('bar_text', 'option') ?: 'Komisja Mikrolotowa · Aeroklub Polski');
-    $barEmail = get_field('bar_email', 'option') ?: 'biuro@mikroloty.com';
-    $barLinkLabel = mikroloty_t(get_field('bar_link_label', 'option'));
-    $barLinkUrl = get_field('bar_link_url', 'option');
+    $barPhone = get_field('bar_phone', 'option') ?: '22 55 67 300';
+    $barEmail = get_field('bar_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
+    $barLinkLabel = mikroloty_t(get_field('bar_link_label', 'option') ?: 'Portal Informacyjny Aeroklubu Polskiego');
+    $barLinkUrl = get_field('bar_link_url', 'option') ?: 'https://piap.aeroklub-polski.pl/';
+    $barFacebookUrl = get_field('bar_facebook_url', 'option');
 @endphp
 
 {{-- Top utility bar --}}
-<div class="bg-navy text-onnavy-2" style="font-size:12.5px;">
-    <div class="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
-        <span class="uppercase font-semibold tracking-[0.05em]" style="font-size:11.5px;">{{ $barText }}</span>
-        <div class="flex items-center gap-[22px]">
-            <a href="mailto:{{ $barEmail }}" class="text-onnavy-2 hover:text-white">{{ $barEmail }}</a>
-            @if ($barLinkLabel)
-                <a href="{{ $barLinkUrl ?: '#' }}" class="text-onnavy-2 hover:text-white">{{ $barLinkLabel }}</a>
-            @endif
+<div class="bg-white text-[13px] md:text-[15px]">
+    <div class="container-site">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-2 border-b border-line">
+            <a href="{{ $barLinkUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-ink hover:text-primary">
+                <img src="{{ get_theme_file_uri('resources/images/bip.png') }}" width="36" height="15" alt="BIP" />
+                {{ $barLinkLabel }}
+            </a>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                <a href="tel:+48{{ preg_replace('/\D/', '', $barPhone) }}" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M11 18h2" /></svg>
+                    {{ $barPhone }}
+                </a>
+                <a href="mailto:{{ $barEmail }}" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                    {{ $barEmail }}
+                </a>
+                @if ($barFacebookUrl)
+                    <a href="{{ $barFacebookUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 22v-9h3l.5-4H13V6.5c0-1.1.3-1.9 1.9-1.9H17V1.1C16.6 1.1 15.4 1 14 1c-3 0-5 1.8-5 5.1V9H6v4h3v9h4z" /></svg>
+                        Facebook
+                    </a>
+                @endif
+            </div>
         </div>
     </div>
 </div>
 
 {{-- Sticky header --}}
-<header class="sticky top-0 z-50 bg-white border-b border-line">
-    <div class="container-site flex items-center justify-between gap-7 py-4">
+<header class="md:sticky md:top-0 z-50 bg-white border-b border-line">
+    <div class="container-site flex flex-wrap items-center justify-between gap-x-7 gap-y-3 py-4">
         <x-logo variant="nav" />
 
-        <nav class="flex items-center gap-7" aria-label="{{ __('Menu główne', 'mikroloty') }}">
+        <nav class="flex flex-wrap items-center gap-x-7 gap-y-2" aria-label="{{ __('Menu główne', 'mikroloty') }}">
             @if (has_nav_menu('primary_navigation'))
                 {!! wp_nav_menu([
                     'theme_location' => 'primary_navigation',

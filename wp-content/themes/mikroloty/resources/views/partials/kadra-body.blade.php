@@ -9,9 +9,9 @@
     $activeTerm = $term ?? null;
 
     $sections = [
-        ['cpt' => 'national_team', 'eyebrow' => __('Mistrzostwa świata FAI', 'mikroloty'), 'title' => __('Reprezentacja', 'mikroloty')],
-        ['cpt' => 'athlete', 'eyebrow' => __('Skład kadry', 'mikroloty'), 'title' => __('Zawodnicy', 'mikroloty')],
-        ['cpt' => 'judge', 'eyebrow' => __('Panel sędziowski', 'mikroloty'), 'title' => __('Sędziowie', 'mikroloty')],
+        ['cpt' => 'national_team', 'title' => __('Reprezentacja', 'mikroloty')],
+        ['cpt' => 'athlete', 'title' => __('Zawodnicy', 'mikroloty')],
+        ['cpt' => 'judge', 'title' => __('Sędziowie', 'mikroloty')],
     ];
 
     $rendered = 0;
@@ -32,9 +32,8 @@
         @php $bg = $rendered % 2 === 0 ? 'bg-white' : 'bg-surface'; $rendered++; @endphp
         <section class="{{ $bg }}" style="padding-block:clamp(48px,7vw,80px);">
             <div class="container-site">
-                <div class="section-head">
+                <div class="section-head heading-line">
                     <div>
-                        <div class="eyebrow mb-2.5">{{ $section['eyebrow'] }}</div>
                         <h2 class="section-title">{{ $section['title'] }}</h2>
                     </div>
                     <span class="text-ink-3" style="font-size:13.5px;">{{ $q->found_posts }} {{ _n('osoba', 'osób', $q->found_posts, 'mikroloty') }}</span>

@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "Motyw dla mikroloty.com — oficjalnej strony Komisji Mikrolotowej Aeroklubu Polskiego. Zbudowany na Sage 11 (Tailwind v4, Vite, Blade) + ACF Pro."
+msgid "Motyw dla mikroloty.com - oficjalnej strony Komisji Mikrolotowej Aeroklubu Polskiego. Zbudowany na Sage 11 (Tailwind v4, Vite, Blade) + ACF Pro."
 msgstr ""
 
 #. Author of the theme
@@ -554,7 +554,7 @@ msgid "Nie znalazłeś odpowiedzi?"
 msgstr ""
 
 #: resources/views/template-faq.blade.php:66
-msgid "Napisz do nas — chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym."
+msgid "Napisz do nas - chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym."
 msgstr ""
 
 #: resources/views/template-faq.blade.php:68

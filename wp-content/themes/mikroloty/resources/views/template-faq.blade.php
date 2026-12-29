@@ -36,15 +36,15 @@
                 @if ($q->have_posts())
                     <div class="mb-11">
                         <div class="flex items-center gap-3 mb-[18px]">
-                            <span class="bg-gold" style="width:22px;height:2px;"></span>
-                            <h2 class="font-heading font-extrabold text-navy m-0" style="font-size:clamp(20px,2.6vw,26px);">{{ $label }}</h2>
+                            <span class="bg-accent" style="width:22px;height:2px;"></span>
+                            <h2 class="font-heading font-bold text-primary m-0" style="font-size:clamp(20px,2.6vw,26px);">{{ $label }}</h2>
                         </div>
                         <div class="border-t border-line">
                             @while ($q->have_posts())
                                 @php $q->the_post(); @endphp                                <details class="border-b border-line">
                                     <summary class="cursor-pointer flex justify-between gap-5 items-center font-heading font-bold text-ink list-none" style="padding:20px 4px;font-size:17px;">
                                         {{ get_the_title() }}
-                                        <span class="faq-toggle flex-shrink-0 flex items-center justify-center border border-line-2 text-navy" style="width:26px;height:26px;font-size:18px;"></span>
+                                        <span class="faq-toggle flex-shrink-0 flex items-center justify-center border border-line-2 text-primary" style="width:26px;height:26px;font-size:18px;"></span>
                                     </summary>
                                     <div class="prose max-w-none text-ink-2" style="padding:0 4px 22px;font-size:15.5px;line-height:1.7;max-width:760px;">
                                         {!! get_field('answer') !!}
@@ -57,12 +57,12 @@
             @endforeach
 
             {{-- Didn't find an answer? --}}
-            <div class="bg-navy text-white flex flex-wrap gap-5 items-center justify-between mt-5" style="padding:clamp(28px,4vw,40px);">
+            <div class="bg-surface flex flex-wrap gap-5 items-center justify-between mt-5" style="padding:clamp(28px,4vw,40px);">
                 <div>
-                    <h3 class="font-heading font-extrabold m-0 mb-1.5" style="font-size:22px;">{{ __('Nie znalazłeś odpowiedzi?', 'mikroloty') }}</h3>
-                    <p class="m-0 text-onnavy" style="font-size:15px;">{{ __('Napisz do nas — chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym.', 'mikroloty') }}</p>
+                    <h3 class="font-heading font-bold text-primary m-0 mb-1.5" style="font-size:22px;">{{ __('Nie znalazłeś odpowiedzi?', 'mikroloty') }}</h3>
+                    <p class="m-0 text-ink-3" style="font-size:15px;">{{ __('Napisz do nas - chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym.', 'mikroloty') }}</p>
                 </div>
-                <a href="{{ $contactUrl }}" class="btn btn-gold whitespace-nowrap">{{ __('Skontaktuj się', 'mikroloty') }} →</a>
+                <a href="{{ $contactUrl }}" class="btn btn-primary whitespace-nowrap">{{ __('Skontaktuj się', 'mikroloty') }}</a>
             </div>
         </div>
     </section>
