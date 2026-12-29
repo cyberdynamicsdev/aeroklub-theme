@@ -10,6 +10,20 @@
             "required": 0,
             "placeholder": "np. pilot, nawigator, trener",
             "instructions": "Rola w kadrze. Trenera podpisz rolą „Trener”."
+        },
+        {
+            "key": "field_athlete_national_team_seasons",
+            "label": "W reprezentacji w sezonach",
+            "name": "national_team_seasons",
+            "type": "taxonomy",
+            "instructions": "Zaznacz lata, w których osoba jest w reprezentacji. Lata w kadrze ustawiasz osobno w polu „Sezony”. Osoba tylko z reprezentacji nie musi mieć tam żadnego roku.",
+            "required": 0,
+            "taxonomy": "sezon",
+            "field_type": "checkbox",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id"
         }
     ],
     "location": [
@@ -30,5 +44,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1783254190
+    "modified": 1798542322
 }

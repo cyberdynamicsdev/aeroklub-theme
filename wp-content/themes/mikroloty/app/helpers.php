@@ -185,15 +185,67 @@ if (! function_exists('mikroloty_current_season_term')) {
             return $term;
         }
 
-        $terms = get_terms([
-            'taxonomy' => $taxonomy,
-            'hide_empty' => true,
-            'orderby' => 'name',
-            'order' => 'DESC',
-            'number' => 1,
-        ]);
+        return mikroloty_seasons()[0] ?? null;
+    }
+}
 
-        return (! is_wp_error($terms) && ! empty($terms)) ? $terms[0] : null;
+if (! function_exists('mikroloty_national_team_years')) {
+    /**
+     * Years in which the athlete was in the national team, newest first. Names,
+     * not term IDs: with Polylang each language has its own season terms.
+     *
+     * @return string[]
+     */
+    function mikroloty_national_team_years(int $athleteId): array
+    {
+        $years = [];
+        foreach ((array) get_post_meta($athleteId, 'national_team_seasons', true) as $termId) {
+            $term = $termId ? get_term((int) $termId, 'sezon') : null;
+            if ($term instanceof \WP_Term) {
+                $years[] = $term->name;
+            }
+        }
+        rsort($years);
+
+        return $years;
+    }
+}
+
+if (! function_exists('mikroloty_national_team')) {
+    /**
+     * Athletes in the national team in the given season (any season if null).
+     *
+     * @return \WP_Post[]
+     */
+    function mikroloty_national_team(?\WP_Term $season = null): array
+    {
+        $athletes = get_posts(['post_type' => 'athlete', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC']);
+
+        return array_values(array_filter($athletes, function ($athlete) use ($season) {
+            $years = mikroloty_national_team_years($athlete->ID);
+
+            return $season ? in_array($season->name, $years, true) : (bool) $years;
+        }));
+    }
+}
+
+if (! function_exists('mikroloty_seasons')) {
+    /**
+     * Seasons with anyone to show, newest first, including years used only for
+     * the national team (WordPress does not count those).
+     *
+     * @return \WP_Term[]
+     */
+    function mikroloty_seasons(): array
+    {
+        $terms = get_terms(['taxonomy' => 'sezon', 'hide_empty' => false, 'orderby' => 'name', 'order' => 'DESC']);
+        if (is_wp_error($terms)) {
+            return [];
+        }
+
+        $teamYears = array_merge([], ...array_map(fn ($athlete) => mikroloty_national_team_years($athlete->ID), mikroloty_national_team()));
+
+        return array_values(array_filter($terms, fn ($term) => $term->count > 0 || in_array($term->name, $teamYears, true)));
     }
 }
 

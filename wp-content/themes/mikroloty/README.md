@@ -76,7 +76,6 @@ Klucze typów są angielskie; slugi URL — polskie (SEO).
 | `competition` | `/zawody/` | Zawody | Kalendarz i wyniki zawodów |
 | `athlete` | `/kadra/` | Kadra | Zawodnik kadry (1 wpis = 1 osoba, bez podglądu) |
 | `judge` | — | Kadra → Sędziowie | Sędzia zawodów (bez własnego archiwum) |
-| `national_team` | — | Kadra → Reprezentacja | Zespół wyjazdowy na MŚ (bez własnego archiwum) |
 | `document` | `/dokumenty/` | Dokumenty | Pliki PDF do pobrania |
 | `faq` | — | FAQ | Pytania i odpowiedzi |
 | `post` (natywne) | `/aktualnosci/` | Wpisy | Aktualności + kategorie |
@@ -87,14 +86,15 @@ Klucze typów są angielskie; slugi URL — polskie (SEO).
   `status` (planned/ongoing/finished), `flyresult_id`,
   `results` (repeater: place/pilot/score), `documents` (repeater: name/file).
 - **athlete**: `role` (pilot/nawigator/trener) + **taksonomia `sezon`** — lata
-  reprezentacji, wpisywane po przecinku (np. „2025, 2026"). Nazwisko = tytuł,
+  w kadrze, wpisywane po przecinku (np. „2025, 2026"). Nazwisko = tytuł,
   zdjęcie = obraz wyróżniający. Bez podglądu pojedynczego zawodnika (single
   przekierowuje na listę Kadry).
 - **document**: `file` (PDF), `category`, `year`, `description`.
 - **faq**: `group` (start/licenses/squad), `answer` (WYSIWYG). Pytanie = tytuł.
 
-- **judge** i **national_team**: identyczna struktura jak `athlete` (`role` +
-  zdjęcie, bez podglądu). Współdzielą z kadrą **jedną** taksonomię lat `sezon`.
+- **Reprezentacja** to nie osobna lista: przy zawodniku zaznaczasz lata w polu
+  `national_team_seasons`, niezależnie od lat w kadrze.
+- **judge**: `role` + zdjęcie, bez podglądu. Współdzieli z kadrą **jedną** taksonomię lat `sezon`.
 
 **Jedna strona Kadra** (`/kadra/`) pokazuje dla wybranego roku trzy sekcje w
 kolejności: **Reprezentacja** (jeśli jest) → **Zawodnicy** → **Sędziowie**, plus
@@ -102,7 +102,7 @@ pasek nawigacji lat. Widok konkretnego roku: `/kadra-sezon/{rok}/`. Rok wybieras
 raz — dotyczy wszystkich trzech grup. Lata wpisujesz po przecinku przy osobie
 (taksonomia `sezon`, styl tagów). Sekcja pojawia się tylko, gdy ma osoby.
 Kod: `partials/kadra-body.blade.php` + `partials/season-nav.blade.php`.
-W panelu Sędziowie i Reprezentacja są podmenu pod „Kadra".
+W panelu Sędziowie są podmenu pod „Kadra".
 
 ### Strony opcji (ACF Pro → menu „Ustawienia motywu")
 - **Strona główna** (`settings-homepage`): hero (obraz, tytuł, lead, 2 przyciski),

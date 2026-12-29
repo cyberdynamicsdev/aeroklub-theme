@@ -24,7 +24,6 @@ add_filter('pll_get_post_types', function ($post_types, $is_settings) {
         'competition' => 'competition',
         'athlete' => 'athlete',
         'judge' => 'judge',
-        'national_team' => 'national_team',
         'document' => 'document',
         'faq' => 'faq',
     ]);

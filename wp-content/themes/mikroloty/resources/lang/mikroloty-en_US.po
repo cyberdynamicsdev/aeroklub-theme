@@ -103,6 +103,9 @@ msgstr "No news to display."
 msgid "Kadra narodowa"
 msgstr "National squad"
 
+msgid "Sezon"
+msgstr "Season"
+
 msgid "Pełna kadra"
 msgstr "Full squad"
 

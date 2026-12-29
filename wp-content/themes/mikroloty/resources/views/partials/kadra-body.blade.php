@@ -1,59 +1,46 @@
 {{--
-  Unified Kadra body: season navigation + three sections for the given season:
-  1. Reprezentacja (national_team) — only if any
+  Unified Kadra body: season switcher + three groups for the given season:
+  1. Reprezentacja (athletes with this year ticked in national_team_seasons)
   2. Zawodnicy (athlete)
-  3. Sędziowie (judge) — only if any
-  Expects: $term (WP_Term|null) — the active season.
+  3. Sędziowie (judge)
+  Empty groups are skipped.
+  Expects: $term (WP_Term|null) - the active season.
 --}}
 @php
     $activeTerm = $term ?? null;
 
-    $sections = [
-        ['cpt' => 'national_team', 'title' => __('Reprezentacja', 'mikroloty')],
-        ['cpt' => 'athlete', 'title' => __('Zawodnicy', 'mikroloty')],
-        ['cpt' => 'judge', 'title' => __('Sędziowie', 'mikroloty')],
-    ];
-
-    $rendered = 0;
-@endphp
-
-@include('partials.season-nav', ['activeTermId' => $activeTerm?->term_id])
-
-@foreach ($sections as $section)
-    @php
-        $args = ['post_type' => $section['cpt'], 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC'];
+    $people = function (string $postType) use ($activeTerm) {
+        $args = ['post_type' => $postType, 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC'];
         if ($activeTerm) {
             $args['tax_query'] = [['taxonomy' => 'sezon', 'field' => 'term_id', 'terms' => $activeTerm->term_id]];
         }
-        $q = new WP_Query($args);
-    @endphp
 
-    @if ($q->have_posts())
-        @php $bg = $rendered % 2 === 0 ? 'bg-white' : 'bg-surface'; $rendered++; @endphp
-        <section class="{{ $bg }}" style="padding-block:clamp(48px,7vw,80px);">
-            <div class="container-site">
-                <div class="section-head heading-line">
-                    <div>
-                        <h2 class="section-title">{{ $section['title'] }}</h2>
-                    </div>
-                    <span class="text-ink-3" style="font-size:13.5px;">{{ $q->found_posts }} {{ _n('osoba', 'osób', $q->found_posts, 'mikroloty') }}</span>
-                </div>
-                <div class="grid gap-[22px]" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr));">
-                    @while ($q->have_posts())
-                        @php $q->the_post(); @endphp
-                        <x-athlete-card />
-                    @endwhile
-                    @php wp_reset_postdata(); @endphp
+        return get_posts($args);
+    };
+
+    $groups = [
+        ['title' => __('Reprezentacja', 'mikroloty'), 'people' => mikroloty_national_team($activeTerm)],
+        ['title' => __('Zawodnicy', 'mikroloty'), 'people' => $people('athlete')],
+        ['title' => __('Sędziowie', 'mikroloty'), 'people' => $people('judge')],
+    ];
+    $groups = array_filter($groups, fn ($group) => $group['people']);
+@endphp
+
+<section class="bg-white" style="padding-block:clamp(40px,5vw,64px);">
+    <div class="container-site">
+        @include('partials.season-nav', ['activeTermId' => $activeTerm?->term_id])
+
+        @forelse ($groups as $group)
+            <div class="mt-14 first:mt-0 [nav+&]:mt-0">
+                <x-section-head :title="$group['title']" />
+                <div class="grid gap-x-5 gap-y-7 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+                    @foreach ($group['people'] as $person)
+                        <x-athlete-card :id="$person->ID" />
+                    @endforeach
                 </div>
             </div>
-        </section>
-    @endif
-@endforeach
-
-@if ($rendered === 0)
-    <section class="bg-white" style="padding-block:clamp(48px,7vw,80px);">
-        <div class="container-site">
-            <p class="text-ink-3">{{ __('Brak osób do wyświetlenia w tym sezonie.', 'mikroloty') }}</p>
-        </div>
-    </section>
-@endif
+        @empty
+            <p class="text-ink-3 m-0">{{ __('Brak osób do wyświetlenia w tym sezonie.', 'mikroloty') }}</p>
+        @endforelse
+    </div>
+</section>

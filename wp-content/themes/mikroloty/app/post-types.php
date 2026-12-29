@@ -75,14 +75,13 @@ add_filter('posts_clauses', function (array $clauses, \WP_Query $query): array {
 
 /**
  * People CPTs shown together on one "Kadra" page (per season):
- *  - national_team — away team for the FAI world championships (shown if any)
- *  - athlete       — national squad members
- *  - judge         — competition judges
+ *  - athlete — squad members and the national team
+ *  - judge   — competition judges
  *
- * All three share one season taxonomy (`sezon`) so a year selects all groups at
- * once. Only `athlete` has an archive (the /kadra/ page renders all three
- * sections); judges and the national team are listed within it, no own archive
- * and no single view.
+ * Both share one season taxonomy (`sezon`) so a year selects all groups at once.
+ * The national team is not a separate list: its years are ticked on the athlete
+ * (ACF field `national_team_seasons`), independently of the squad years. Only
+ * `athlete` has an archive (/kadra/ renders all sections); no single views.
  */
 add_action('init', function () {
     register_post_type('athlete', [
@@ -127,32 +126,12 @@ add_action('init', function () {
         'show_in_rest' => true,
     ]);
 
-    register_post_type('national_team', [
-        'labels' => [
-            'name' => __('Reprezentacja', 'mikroloty'),
-            'singular_name' => __('Reprezentant', 'mikroloty'),
-            'menu_name' => __('Reprezentacja', 'mikroloty'),
-            'add_new' => __('Dodaj reprezentanta', 'mikroloty'),
-            'add_new_item' => __('Dodaj nowego reprezentanta', 'mikroloty'),
-            'edit_item' => __('Edytuj reprezentanta', 'mikroloty'),
-            'search_items' => __('Szukaj reprezentantów', 'mikroloty'),
-            'not_found' => __('Nie znaleziono reprezentantów', 'mikroloty'),
-            'all_items' => __('Reprezentacja', 'mikroloty'),
-        ],
-        'public' => true,
-        'has_archive' => false,
-        'show_in_menu' => 'edit.php?post_type=athlete',
-        'supports' => ['title', 'thumbnail', 'revisions'],
-        'rewrite' => ['slug' => 'reprezentacja', 'with_front' => false],
-        'show_in_rest' => true,
-    ]);
-
     /**
-     * Taxonomy: Sezon — the season(s) a person belongs to, shared by all three
+     * Taxonomy: Sezon — the season(s) a person belongs to, shared by both
      * people CPTs. Non-hierarchical (tag-style): editors type years
      * comma-separated ("2025, 2026"). Powers the per-year Kadra view.
      */
-    register_taxonomy('sezon', ['athlete', 'judge', 'national_team'], [
+    register_taxonomy('sezon', ['athlete', 'judge'], [
         'labels' => [
             'name' => __('Sezony', 'mikroloty'),
             'singular_name' => __('Sezon', 'mikroloty'),
@@ -174,11 +153,25 @@ add_action('init', function () {
  * unified Kadra page.
  */
 add_action('template_redirect', function () {
-    if (is_singular(['athlete', 'judge', 'national_team'])) {
+    if (is_singular(['athlete', 'judge'])) {
         wp_safe_redirect(get_post_type_archive_link('athlete'), 301);
         exit;
     }
 });
+
+/**
+ * National team years in the athlete list (wp-admin).
+ */
+add_filter('manage_athlete_posts_columns', function (array $columns): array {
+    $columns['national_team'] = __('Reprezentacja', 'mikroloty');
+
+    return $columns;
+});
+add_action('manage_athlete_posts_custom_column', function (string $column, int $postId): void {
+    if ($column === 'national_team') {
+        echo esc_html(implode(', ', mikroloty_national_team_years($postId)) ?: '-');
+    }
+}, 10, 2);
 
 /**
  * CPT: Document — downloadable PDF files (regulations, rules, forms…).
