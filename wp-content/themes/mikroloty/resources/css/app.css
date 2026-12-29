@@ -176,14 +176,6 @@
   .btn-icon { padding-left: 10px; }
   .btn-icon svg { width: 17px; height: 17px; }
 
-  /* Karta — obrys, ostre krawędzie, hover = fioletowe obramowanie */
-  .card {
-    background: #fff;
-    border: 1px solid var(--color-line);
-    transition: border-color 0.18s;
-  }
-  .card:hover { border-color: var(--color-primary); }
-
   /* Nakładka hero: najciemniej w lewym dolnym rogu, zanika ku prawemu górnemu.
      Na telefonie i tablecie mocniejsza, bo tytuł leży tam na jasnym niebie. */
   .hero-overlay {

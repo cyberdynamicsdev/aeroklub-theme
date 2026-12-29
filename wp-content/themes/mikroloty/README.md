@@ -121,7 +121,7 @@ W panelu Sędziowie są podmenu pod „Kadra".
 | `sections/header.blade.php` | Pasek górny + sticky nav (logo, menu WP, przełącznik PL/EN) |
 | `sections/footer.blade.php` | Fioletowa stopka z opcji ACF |
 | `front-page.blade.php` | Strona główna: hero, aktualności + kalendarz zawodów, kadra, galeria |
-| `index.blade.php` | Archiwum aktualności + filtr kategorii + paginacja |
+| `index.blade.php` | Archiwum aktualności + paginacja |
 | `single.blade.php` | Wpis: nagłówek, zdjęcie wiodące, treść, udostępnij, powiązane |
 | `archive-competition.blade.php` | Kalendarz zawodów (lista) |
 | `single-competition.blade.php` | Zawody: meta, treść, tabela wyników, dokumenty |
@@ -133,7 +133,7 @@ W panelu Sędziowie są podmenu pod „Kadra".
 | `template-documents.blade.php` | Szablon „Dokumenty": grupy wg kategorii + wyszukiwarka |
 | `template-faq.blade.php` | Szablon „FAQ": grupy + rozwijane `<details>` |
 | `template-contact.blade.php` | Szablon „Kontakt": dane + formularz |
-| `components/` | `logo`, `page-header`, `section-head`, `athlete-card`, `news-card`, `post-thumb` |
+| `components/` | `logo`, `page-header`, `section-head`, `competition-row`, `athlete-card`, `news-card`, `post-thumb` |
 | `partials/language-switcher.blade.php` | Przełącznik PL/EN (Polylang) |
 
 > **Uwaga o Blade:** w tej wersji Acorn nie mieszaj w jednym pliku formy
@@ -161,7 +161,7 @@ Dwie warstwy — wszystko da się zmienić bez dotykania kodu:
    - Menu, kategorie → panel WP.
 
 2. **Mikrocopy UI → wtyczka tłumaczeń (Loco Translate)**
-   Przyciski („Czytaj więcej", „Pobierz", „Wróć…"), etykiety formularza,
+   Przyciski („Pobierz", „Wróć…"), etykiety formularza,
    komunikaty, banner FAQ itd. są opakowane w funkcje tłumaczeń
    (`__('…', 'mikroloty')`) i edytowalne bez kodu:
    - Zainstaluj **Loco Translate**.

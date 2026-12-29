@@ -59,6 +59,12 @@ msgstr "Tomorrow"
 msgid "Za %d dni"
 msgstr "In %d days"
 
+msgid "Nadchodzące"
+msgstr "Upcoming"
+
+msgid "Szczegóły podamy wkrótce."
+msgstr "Details coming soon."
+
 msgid "Pełny kalendarz"
 msgstr "Full calendar"
 
@@ -66,29 +72,20 @@ msgstr "Full calendar"
 msgid "Aktualności"
 msgstr "News"
 
-msgid "Wpis"
-msgstr "Post"
-
-msgid "min czytania"
-msgstr "min read"
-
-msgid "Redakcja mikroloty.com"
-msgstr "mikroloty.com editorial"
-
 msgid "Wróć do aktualności"
 msgstr "Back to news"
 
-msgid "Udostępnij:"
-msgstr "Share:"
+msgid "Udostępnij na Facebooku"
+msgstr "Share on Facebook"
 
 msgid "Powiązane aktualności"
 msgstr "Related news"
 
-msgid "Czytaj więcej"
-msgstr "Read more"
-
 msgid "Wczytaj więcej aktualności"
 msgstr "Load more news"
+
+msgid "Więcej"
+msgstr "More"
 
 msgid "Wszystkie"
 msgstr "All"
@@ -246,7 +243,7 @@ msgid "Kadra"
 msgstr "Squad"
 
 # --- Misc UI ---
-msgid "Home"
+msgid "Strona główna"
 msgstr "Home"
 
 msgid "Przejdź do treści"

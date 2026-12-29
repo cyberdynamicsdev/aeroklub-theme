@@ -22,7 +22,7 @@
     <x-page-header :title="$title" :lead="$lead" :crumbs="[['label' => $title]]" />
 
     <section class="bg-white" style="padding-block:clamp(48px,7vw,80px);">
-        <div class="container-site" style="max-width:900px;">
+        <div class="container-site"><div style="max-width:900px;">
             @foreach ($groups as $slug => $label)
                 @php
                     $q = new WP_Query([
@@ -64,6 +64,6 @@
                 </div>
                 <a href="{{ $contactUrl }}" class="btn btn-primary whitespace-nowrap">{{ __('Skontaktuj się', 'mikroloty') }}</a>
             </div>
-        </div>
+        </div></div>
     </section>
 @endsection

@@ -7,10 +7,6 @@
 namespace App;
 
 /**
- * Add "… Continued" to the excerpt.
- *
- * @return string
+ * Plain ellipsis: excerpts are printed escaped, so a link here would show up as code.
  */
-add_filter('excerpt_more', function () {
-    return sprintf(' &hellip; <a href="%s">%s</a>', get_permalink(), __('Continued', 'sage'));
-});
+add_filter('excerpt_more', fn () => '…');

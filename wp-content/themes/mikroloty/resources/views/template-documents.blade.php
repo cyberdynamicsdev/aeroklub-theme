@@ -28,7 +28,7 @@
         </x-page-header>
 
         <section class="bg-white" style="padding-block:clamp(48px,6vw,80px);">
-            <div class="container-site" style="max-width:1000px;">
+            <div class="container-site"><div style="max-width:1000px;">
                 @foreach ($categories as $slug => $label)
                     @php
                         $q = new WP_Query([
@@ -71,7 +71,7 @@
                             @php wp_reset_postdata(); @endphp                        </div>
                     @endif
                 @endforeach
-            </div>
+            </div></div>
         </section>
     </div>
 @endsection

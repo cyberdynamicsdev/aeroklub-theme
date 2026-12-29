@@ -1,34 +1,37 @@
+{{--
+  Baner podstrony, jak w paralotniach: zdjęcie z fioletowym przejściem w szerokości treści.
+  Wstęp (`lead`) stoi pod banerem. Przejście jest już w pliku page-header.jpg (2400x800), bez nakładki w CSS.
+--}}
 @props([
     'title' => '',
     'lead' => null,
-    'crumbs' => [],   // [['label' => ..., 'url' => ...], ...] — last item without url = current page
-    'width' => 'wide', // wide (1240) | narrow (820)
+    'crumbs' => [],   // [['label' => ..., 'url' => ...], ...] - last item without url = current page
 ])
 
-@php
-    $maxw = $width === 'narrow' ? 'max-width:820px;' : '';
-@endphp
+<section class="bg-white">
+    <div class="container-site">
+        <div class="relative overflow-hidden bg-primary text-white flex flex-col justify-center min-h-[175px] px-6 sm:px-8 py-7">
+            <img src="{{ get_theme_file_uri('resources/images/page-header.jpg') }}" alt="" class="absolute inset-0 w-full h-full object-cover object-[25%_70%] md:object-[50%_70%]" />
+            <div class="relative">
+                <h1 class="font-heading font-bold m-0 text-[32px]/[1.2] md:text-[40px]/[1.2]">{{ $title }}</h1>
+                <nav class="mt-2.5" style="font-size:15px;line-height:1.4;" aria-label="{{ __('Okruszki', 'mikroloty') }}">
+                    <a href="{{ home_url('/') }}" class="underline hover:no-underline">{{ __('Strona główna', 'mikroloty') }}</a>
+                    @foreach ($crumbs as $c)
+                        /
+                        @if (! empty($c['url']))
+                            <a href="{{ $c['url'] }}" class="underline hover:no-underline">{{ $c['label'] }}</a>
+                        @else
+                            <span aria-current="page">{{ $c['label'] }}</span>
+                        @endif
+                    @endforeach
+                </nav>
 
-<section class="bg-primary text-white">
-    <div class="container-site" style="{{ $maxw }}padding-block:clamp(40px,6vw,68px);">
-        <nav class="mb-4 text-onprimary-2" style="font-size:12.5px;" aria-label="{{ __('Okruszki', 'mikroloty') }}">
-            <a href="{{ home_url('/') }}" class="text-onprimary-2 hover:text-white">{{ __('Home', 'mikroloty') }}</a>
-            @foreach ($crumbs as $c)
-                <span class="mx-2">/</span>
-                @if (! empty($c['url']))
-                    <a href="{{ $c['url'] }}" class="text-onprimary-2 hover:text-white">{{ $c['label'] }}</a>
-                @else
-                    <span class="text-white">{{ $c['label'] }}</span>
-                @endif
-            @endforeach
-        </nav>
-
-        <h1 class="font-heading font-bold m-0" style="font-size:clamp(30px,4.6vw,48px);">{{ $title }}</h1>
+                {{ $slot }}
+            </div>
+        </div>
 
         @if ($lead)
-            <p class="text-onprimary m-0 mt-3.5" style="font-size:clamp(15px,1.4vw,17px);max-width:640px;">{{ $lead }}</p>
+            <p class="text-ink-3 m-0 mt-6" style="font-size:17px;line-height:1.5;max-width:820px;">{{ $lead }}</p>
         @endif
-
-        {{ $slot }}
     </div>
 </section>

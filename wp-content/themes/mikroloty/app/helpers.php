@@ -254,18 +254,6 @@ if (! function_exists('mikroloty_seasons')) {
     }
 }
 
-if (! function_exists('mikroloty_reading_time')) {
-    /**
-     * Estimated reading time (minutes), ~200 words/min.
-     */
-    function mikroloty_reading_time(?string $content): int
-    {
-        $words = str_word_count(wp_strip_all_tags((string) $content));
-
-        return max(1, (int) ceil($words / 200));
-    }
-}
-
 if (! function_exists('mikroloty_news_url')) {
     /**
      * URL of the news list. Null when no posts page is set: get_permalink(0)

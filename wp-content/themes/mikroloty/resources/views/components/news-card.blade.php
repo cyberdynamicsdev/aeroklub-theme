@@ -1,27 +1,28 @@
+{{-- Kafelek aktualności: lista i „Powiązane”. Wymiary jak w /komunikaty/ paralotni.
+     Cały jest linkiem; hover ma tylko „+ Więcej”, jak w oryginale. --}}
 @props(['id' => null])
 
 @php
     $pid = $id ?: get_the_ID();
     $permalink = get_permalink($pid);
     $tag = mikroloty_post_category($pid);
-    $date = get_the_date('d.m.Y', $pid);
 @endphp
 
-<article class="card flex flex-col overflow-hidden">
-    <a href="{{ $permalink }}" class="relative block aspect-video bg-placeholder overflow-hidden">
+<article class="relative flex flex-col bg-surface">
+    <div class="relative aspect-[3/2] overflow-hidden">
         <x-post-thumb :id="$pid" />
-        <span class="absolute left-0 bottom-0 bg-primary text-white font-semibold" style="font-size:12px;padding:7px 13px;">{{ $date }}</span>
-    </a>
-    <div class="flex-1 flex flex-col" style="padding:24px 26px 26px;">
+    </div>
+    <div class="flex-1 p-6 xl:p-8">
         @if ($tag)
-            <span class="uppercase font-bold text-primary mb-3" style="font-size:11px;letter-spacing:0.1em;">{{ $tag }}</span>
+            <div class="uppercase font-bold text-primary mb-2" style="font-size:12px;line-height:1.4;">{{ $tag }}</div>
         @endif
-        <h3 class="font-heading font-bold text-ink m-0 mb-3" style="font-size:19px;line-height:1.3;">
-            <a href="{{ $permalink }}" class="hover:text-primary">{{ get_the_title($pid) }}</a>
+        <div class="text-ink-3 mb-2" style="font-size:14.4px;line-height:1.4;">{{ get_the_date('d.m.Y', $pid) }}</div>
+        <h3 class="font-heading font-bold text-ink m-0 mb-2" style="font-size:22px;line-height:1.3;">
+            <a href="{{ $permalink }}" class="after:absolute after:inset-0">{{ get_the_title($pid) }}</a>
         </h3>
-        <p class="text-ink-3 m-0 mb-5" style="font-size:15px;line-height:1.6;">{{ get_the_excerpt($pid) }}</p>
-        <a href="{{ $permalink }}" class="mt-auto inline-flex items-center gap-2 uppercase font-bold text-primary" style="font-size:13px;letter-spacing:0.04em;">
-            {{ __('Czytaj więcej', 'mikroloty') }} <span class="text-primary">→</span>
+        <p class="text-ink m-0 line-clamp-3" style="font-size:15px;line-height:1.4;">{{ get_the_excerpt($pid) }}</p>
+        <a href="{{ $permalink }}" tabindex="-1" aria-hidden="true" class="group/more relative z-[1] inline-flex items-center gap-[7px] mt-6 uppercase text-ink-4 hover:text-primary transition-colors duration-300" style="font-size:15px;line-height:18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover/more:text-accent transition-colors duration-300"><path d="M12 5v14M5 12h14" /></svg>{{ __('Więcej', 'mikroloty') }}
         </a>
     </div>
 </article>
