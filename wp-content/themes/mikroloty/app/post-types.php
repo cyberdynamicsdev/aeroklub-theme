@@ -45,7 +45,7 @@ add_action('init', function () {
 
 /**
  * Competition archive order: ongoing and upcoming first (nearest on top), then
- * past ones (latest on top), undated last. Done in SQL so that it also holds
+ * past ones (latest on top). Undated ones close the first group. Done in SQL so that it also holds
  * across pages.
  */
 add_filter('posts_clauses', function (array $clauses, \WP_Query $query): array {
@@ -65,10 +65,10 @@ add_filter('posts_clauses', function (array $clauses, \WP_Query $query): array {
     $start = "COALESCE(comp_start.meta_value, '')";
     $end = "COALESCE(NULLIF(comp_end.meta_value, ''), {$start})";
     $status = "COALESCE(comp_status.meta_value, '')";
-    $past = $wpdb->prepare("({$status} = 'finished' OR ({$status} <> 'ongoing' AND {$end} < %s))", current_time('Ymd'));
+    $past = $wpdb->prepare("({$status} = 'finished' OR ({$status} <> 'ongoing' AND {$end} <> '' AND {$end} < %s))", current_time('Ymd'));
 
     $clauses['groupby'] = "{$wpdb->posts}.ID";
-    $clauses['orderby'] = "({$start} = '') ASC, {$past} ASC, CASE WHEN {$past} THEN '' ELSE {$start} END ASC, {$start} DESC, {$wpdb->posts}.ID DESC";
+    $clauses['orderby'] = "{$past} ASC, ({$start} = '') ASC, CASE WHEN {$past} THEN '' ELSE {$start} END ASC, {$start} DESC, {$wpdb->posts}.ID DESC";
 
     return $clauses;
 }, 10, 2);
@@ -230,7 +230,7 @@ add_action('init', function () {
 
 /**
  * Default news categories — created once, on theme activation.
- * Editors get ready-made filters: Zawody / Kadra / Komisja / Szkolenie.
+ * Editors get ready-made tile labels: Zawody / Kadra / Komisja / Szkolenie.
  */
 add_action('after_switch_theme', function () {
     $categories = [

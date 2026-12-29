@@ -97,7 +97,7 @@ if (! function_exists('mikroloty_competition_status')) {
             ],
             'finished' => [
                 'label' => __('Zakończone', 'mikroloty'),
-                'classes' => 'bg-primary text-onprimary-2',
+                'classes' => 'bg-primary-light text-white',
             ],
             default => [
                 'label' => __('Planowane', 'mikroloty'),
@@ -109,17 +109,22 @@ if (! function_exists('mikroloty_competition_status')) {
 
 if (! function_exists('mikroloty_competition_state')) {
     /**
-     * Status from the panel, except that "planned" becomes "ongoing" by itself
-     * between the start and end dates.
+     * Status from the panel, except that "planned" follows the dates by itself:
+     * "ongoing" between start and end, "finished" afterwards. Keep in sync with
+     * the archive order in post-types.php.
      */
     function mikroloty_competition_state(int $postId): string
     {
-        $status = (string) get_post_meta($postId, 'status', true);
+        $status = (string) get_post_meta($postId, 'status', true) ?: 'planned';
         $start = (string) get_post_meta($postId, 'start_date', true);
         $end = (string) get_post_meta($postId, 'end_date', true) ?: $start;
         $today = current_time('Ymd');
 
-        return $status === 'planned' && $start && $start <= $today && $today <= $end ? 'ongoing' : $status;
+        if ($status !== 'planned' || ! $start || $start > $today) {
+            return $status;
+        }
+
+        return $today <= $end ? 'ongoing' : 'finished';
     }
 }
 

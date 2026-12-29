@@ -46,6 +46,14 @@
             "ui": 1
         },
         {
+            "key": "field_competition_live_url",
+            "label": "Link do wyników na żywo",
+            "name": "live_url",
+            "type": "url",
+            "required": 0,
+            "instructions": "Np. strona zawodów w flyresult.com. Przycisk „Śledź na żywo” pokaże się w czasie zawodów, tylko gdy link jest wpisany."
+        },
+        {
             "key": "field_competition_flyresult_id",
             "label": "ID w flyresult.com",
             "name": "flyresult_id",
@@ -134,5 +142,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1783254190
+    "modified": 1798543420
 }

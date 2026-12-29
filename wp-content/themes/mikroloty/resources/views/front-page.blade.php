@@ -141,29 +141,7 @@
                 @if ($competitionsQ->have_posts())
                     <div class="flex flex-col">
                         @foreach ($competitionsQ->posts as $competition)
-                            @php
-                                $start = \DateTime::createFromFormat('Ymd', (string) get_post_meta($competition->ID, 'start_date', true));
-                                $meta = array_filter([
-                                    mikroloty_date_range(get_post_meta($competition->ID, 'start_date', true), get_post_meta($competition->ID, 'end_date', true)),
-                                    get_field('location', $competition->ID),
-                                ]);
-                                $badge = mikroloty_competition_badge($competition->ID);
-                            @endphp
-                            <a href="{{ get_permalink($competition) }}" class="group flex items-center gap-4 py-4 border-t border-line first:border-t-0 first:pt-0">
-                                <span class="flex-none bg-primary text-white text-center font-heading font-bold" style="width:60px;padding:9px 0 8px;">
-                                    <span class="block" style="font-size:24px;line-height:1;">{{ $start ? $start->format('j') : '-' }}</span>
-                                    <span class="block uppercase mt-1" style="font-size:12.8px;line-height:1.2;">{{ $start ? mikroloty_month_abbr((int) $start->format('n')) : '' }}</span>
-                                </span>
-                                <span class="flex-1 min-w-0">
-                                    <span class="block font-heading font-semibold text-ink group-hover:text-primary" style="font-size:17px;line-height:1.2;">
-                                        {{ get_the_title($competition) }}
-                                        @if ($badge)
-                                            <span class="title-badge {{ $badge['classes'] }}">{{ $badge['label'] }}</span>
-                                        @endif
-                                    </span>
-                                    <span class="block text-ink-3 mt-1" style="font-size:14.4px;line-height:1.4;">{{ implode(', ', $meta) }}</span>
-                                </span>
-                            </a>
+                            <x-competition-row :id="$competition->ID" />
                         @endforeach
                     </div>
                 @else
