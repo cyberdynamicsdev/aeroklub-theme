@@ -1,6 +1,6 @@
 @includeWhen(! is_front_page(), 'partials.announcement-bar')
 @php
-    $barPhone = get_field('bar_phone', 'option') ?: '22 55 67 300';
+    $barPhone = get_field('bar_phone', 'option');
     $barEmail = get_field('bar_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
     $barLinkLabel = mikroloty_t(get_field('bar_link_label', 'option') ?: 'Portal Informacyjny Aeroklubu Polskiego');
     $barLinkUrl = get_field('bar_link_url', 'option') ?: 'https://piap.aeroklub-polski.pl/';
@@ -16,10 +16,12 @@
                 {{ $barLinkLabel }}
             </a>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-                <a href="tel:+48{{ preg_replace('/\D/', '', $barPhone) }}" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M11 18h2" /></svg>
-                    {{ $barPhone }}
-                </a>
+                @if ($barPhone)
+                    <a href="tel:+48{{ preg_replace('/\D/', '', $barPhone) }}" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M11 18h2" /></svg>
+                        {{ $barPhone }}
+                    </a>
+                @endif
                 <a href="mailto:{{ $barEmail }}" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
                     {{ $barEmail }}
@@ -64,7 +66,6 @@
                         'Aktualności' => [mikroloty_news_url(), is_home() || is_singular('post') || is_category()],
                         'Dokumenty' => [mikroloty_page_url('dokumenty'), is_page('dokumenty')],
                         'Galeria' => [get_post_type_archive_link('album'), is_post_type_archive('album') || is_singular('album')],
-                        'O komisji' => [mikroloty_page_url('o-komisji'), is_page('o-komisji')],
                         'Kontakt' => [mikroloty_page_url('kontakt'), is_page('kontakt')],
                     ], fn ($item) => $item[0]);
                 @endphp

@@ -361,6 +361,28 @@
   max-width: 100%;
 }
 
+/* Skład komisji na stronie Kontakt: nagłówki jak "Dane kontaktowe" (.section-title + .heading-line). */
+.contact-content h2 {
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 80px 2px no-repeat;
+  color: var(--color-primary);
+  font-size: clamp(26px, 3vw, 30px);
+  line-height: 1.5;
+}
+.contact-content :is(ol, ul) {
+  margin-block: 0;
+}
+.contact-content li {
+  margin-block: 2px;
+}
+.contact-content > :first-child {
+  margin-top: 0;
+}
+.contact-content > :last-child {
+  margin-bottom: 0;
+}
+
 /* Numeracja stron (paginate_links) */
 ul.page-numbers {
   display: flex;

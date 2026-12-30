@@ -9,7 +9,7 @@
             "type": "textarea",
             "rows": 3,
             "new_lines": "br",
-            "default_value": "Aeroklub Polski\nul. Wybrzeże Gdyńskie 4\n01-531 Warszawa"
+            "instructions": "Puste - nie pokazuje się na stronie."
         },
         {
             "key": "field_contact_email",
@@ -22,7 +22,8 @@
             "key": "field_contact_phone",
             "label": "Telefon",
             "name": "contact_phone",
-            "type": "text"
+            "type": "text",
+            "instructions": "Puste - nie pokazuje się na stronie."
         },
         {
             "key": "field_contact_people",
@@ -80,5 +81,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1783254190
+    "modified": 1798656181
 }

@@ -32,6 +32,7 @@
             __('Media / współpraca', 'mikroloty'),
             __('Inne', 'mikroloty'),
         ];
+        $boxes = array_filter(array_map('trim', preg_split('/(?=<h2)/i', apply_filters('the_content', get_the_content()))));
         $status = $_GET['contact'] ?? null;
         $topic = $_GET['temat'] ?? null; // from "Jak zacząć"
     @endphp
@@ -39,51 +40,58 @@
     <x-page-header :title="$title" :crumbs="[['label' => $title]]" />
 
     <section class="bg-white" style="padding-block:24px clamp(44px,6vw,72px);">
-        <div class="container-site grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div class="container-site grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
 
-            {{-- Info --}}
-            <div class="bg-surface" style="padding:30px clamp(16px,2vw,25px);">
-                <h2 class="section-title heading-line mb-[25px]">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
-                <div class="flex flex-col gap-5">
-                    @foreach ($info as $c)
-                        <div class="flex gap-4 items-start">
-                            <span class="flex-none bg-primary text-white flex items-center justify-center" style="width:44px;height:44px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $c['icon'] }}" /></svg></span>
-                            <div class="min-w-0">
-                                <div class="text-ink-3" style="font-size:14.4px;line-height:1.4;">{{ $c['label'] }}</div>
-                                <div class="text-ink font-medium break-words" style="font-size:17px;line-height:1.4;">
-                                    @if ($c['url'])
-                                        <a href="{{ $c['url'] }}" class="hover:text-primary">{!! str_replace('@', '@<wbr>', e($c['lines'][0])) !!}</a>
-                                    @else
-                                        @foreach ($c['lines'] as $line)<span class="block">{{ $line }}</span>@endforeach
-                                    @endif
+            <div class="flex flex-col gap-5">
+                {{-- Info --}}
+                <div class="bg-surface" style="padding:30px clamp(16px,2vw,25px);">
+                    <h2 class="section-title heading-line mb-[25px]">{{ __('Dane kontaktowe', 'mikroloty') }}</h2>
+                    <div class="flex flex-col gap-5">
+                        @foreach ($info as $c)
+                            <div class="flex gap-4 items-start">
+                                <span class="flex-none bg-primary text-white flex items-center justify-center" style="width:44px;height:44px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $c['icon'] }}" /></svg></span>
+                                <div class="min-w-0">
+                                    <div class="text-ink-3" style="font-size:14.4px;line-height:1.4;">{{ $c['label'] }}</div>
+                                    <div class="text-ink font-medium break-words" style="font-size:17px;line-height:1.4;">
+                                        @if ($c['url'])
+                                            <a href="{{ $c['url'] }}" class="hover:text-primary">{!! str_replace('@', '@<wbr>', e($c['lines'][0])) !!}</a>
+                                        @else
+                                            @foreach ($c['lines'] as $line)<span class="block">{{ $line }}</span>@endforeach
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
+                        @endforeach
+                    </div>
+
+                    @if ($people)
+                        <h3 class="font-heading font-bold text-primary mt-9 mb-2" style="font-size:20px;line-height:1.3;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
+                        <ul class="list-none m-0 p-0">
+                            @foreach ($people as $person)
+                                <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 border-t border-line-2 first:border-t-0" style="line-height:1.4;">
+                                    <div>
+                                        <div class="font-semibold text-ink" style="font-size:17px;">{{ mikroloty_t($person['name']) }}</div>
+                                        @if (! empty($person['role']))<div class="text-ink-3" style="font-size:14.4px;">{{ mikroloty_t($person['role']) }}</div>@endif
+                                    </div>
+                                    @if (! empty($person['email']))
+                                        <a href="mailto:{{ $person['email'] }}" class="text-primary hover:underline break-all" style="font-size:15px;">{{ $person['email'] }}</a>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+
+                    @if ($map)
+                        <div class="mt-7 overflow-hidden [&_iframe]:w-full [&_iframe]:block" style="aspect-ratio:16/9;">
+                            {!! $map !!}
                         </div>
-                    @endforeach
+                    @endif
                 </div>
 
-                @if ($people)
-                    <h3 class="font-heading font-bold text-primary mt-9 mb-2" style="font-size:20px;line-height:1.3;">{{ __('Kontakty tematyczne', 'mikroloty') }}</h3>
-                    <ul class="list-none m-0 p-0">
-                        @foreach ($people as $person)
-                            <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 border-t border-line-2 first:border-t-0" style="line-height:1.4;">
-                                <div>
-                                    <div class="font-semibold text-ink" style="font-size:17px;">{{ mikroloty_t($person['name']) }}</div>
-                                    @if (! empty($person['role']))<div class="text-ink-3" style="font-size:14.4px;">{{ mikroloty_t($person['role']) }}</div>@endif
-                                </div>
-                                @if (! empty($person['email']))
-                                    <a href="mailto:{{ $person['email'] }}" class="text-primary hover:underline break-all" style="font-size:15px;">{{ $person['email'] }}</a>
-                                @endif
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-
-                @if ($map)
-                    <div class="mt-7 overflow-hidden [&_iframe]:w-full [&_iframe]:block" style="aspect-ratio:16/9;">
-                        {!! $map !!}
-                    </div>
-                @endif
+                {{-- Page content (members of the Commission, coach): one box per heading --}}
+                @foreach ($boxes as $box)
+                    <div class="contact-content prose max-w-none bg-surface" style="padding:30px clamp(16px,2vw,25px);">{!! $box !!}</div>
+                @endforeach
             </div>
 
             {{-- Form --}}

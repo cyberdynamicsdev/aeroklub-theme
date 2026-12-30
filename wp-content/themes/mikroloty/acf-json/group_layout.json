@@ -13,7 +13,7 @@
             "label": "Telefon",
             "name": "bar_phone",
             "type": "text",
-            "default_value": "22 55 67 300"
+            "instructions": "Puste - nie pokazuje się na stronie."
         },
         {
             "key": "field_layout_bar_email",
@@ -65,6 +65,18 @@
             "rows": 3,
             "new_lines": "br",
             "default_value": "Aeroklub Polski\nul. Wybrzeże Gdyńskie 4\n01-531 Warszawa"
+        },
+        {
+            "key": "field_layout_footer_regulations",
+            "label": "Najważniejsze regulaminy",
+            "name": "footer_regulations",
+            "type": "relationship",
+            "post_type": ["document"],
+            "post_status": ["publish"],
+            "filters": ["search"],
+            "return_format": "id",
+            "max": 3,
+            "instructions": "Do trzech dokumentów w kolumnie „Regulaminy”. Działa, gdy „Kolumny linków” poniżej są puste."
         },
         {
             "key": "field_layout_footer_columns",
@@ -157,5 +169,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1783254190
+    "modified": 1798657502
 }

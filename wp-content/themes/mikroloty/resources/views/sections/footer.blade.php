@@ -30,19 +30,29 @@
                 // Links without an existing page are left out.
                 $competitions = get_post_type_archive_link('competition');
                 $documents = mikroloty_page_url('dokumenty');
+                $contact = mikroloty_page_url('kontakt');
+                // Chosen in the panel; a document without a file leads to the documents page.
+                $regulations = [];
+                foreach (get_field('footer_regulations', 'option') ?: [] as $id) {
+                    $regulations[get_the_title($id)] = get_field('file', $id)['url'] ?? $documents;
+                }
                 $fallback = [
-                    'Komisja' => ['O komisji' => mikroloty_page_url('o-komisji'), 'Zarząd' => mikroloty_page_url('zarzad'), 'Kadra narodowa' => get_post_type_archive_link('athlete'), 'Kontakt' => mikroloty_page_url('kontakt')],
-                    'Sport' => ['Kalendarz zawodów' => $competitions, 'Wyniki' => $competitions, 'Przepisy sportowe' => $documents, 'Jak zacząć startować' => mikroloty_page_url('jak-zaczac')],
-                    'Pomoc' => ['FAQ' => mikroloty_page_url('faq'), 'Dokumenty do pobrania' => $documents, 'Przydatne linki' => mikroloty_page_url('przydatne-linki'), 'aeroklub-polski.pl' => 'https://www.aeroklub-polski.pl/'],
+                    'Regulaminy' => $regulations,
+                    // TODO: link the current cup from FlyResult Competitions (series) once the theme uses the plugin.
+                    'Sport' => ['Kalendarz zawodów' => $competitions, 'Puchar Polski' => mikroloty_page_url('ranking'), 'Jak zacząć startować' => mikroloty_page_url('jak-zaczac')],
+                    'Pomoc' => ['Kontakt' => $contact, 'FAQ' => mikroloty_page_url('faq'), 'Dokumenty do pobrania' => $documents],
                 ];
             @endphp
-            @foreach ($fallback as $title => $links)
+            @foreach (array_filter($fallback) as $title => $links)
                 <div>
                     <h4 class="font-heading font-bold uppercase text-white mb-[18px]" style="font-size:12.5px;letter-spacing:0.12em;">{{ $title }}</h4>
                     <ul class="list-none m-0 p-0 flex flex-col gap-[11px]">
                         @foreach (array_filter($links) as $label => $url)
                             <li><a href="{{ $url }}" class="text-onprimary-2 hover:text-accent" style="font-size:14px;">{{ $label }}</a></li>
                         @endforeach
+                        @if ($title === 'Regulaminy' && $documents)
+                            <li><a href="{{ $documents }}" class="inline-flex items-center gap-1.5 text-onprimary-3 opacity-80 hover:text-accent hover:opacity-100" style="font-size:14px;">{{ __('Wszystkie dokumenty', 'mikroloty') }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                        @endif
                     </ul>
                 </div>
             @endforeach
