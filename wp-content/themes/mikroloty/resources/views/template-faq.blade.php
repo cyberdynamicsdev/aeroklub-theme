@@ -35,30 +35,11 @@
             @foreach ($groups as $slug => $questions)
                 <div class="mb-12">
                     <x-section-head :title="$labels[$slug]" />
-                    <div class="border-t border-line">
-                        @foreach ($questions as $question)
-                            <details class="border-b border-line">
-                                <summary class="cursor-pointer flex justify-between gap-5 items-center font-heading font-bold text-ink list-none" style="padding:18px 4px;font-size:17px;">
-                                    {{ get_the_title($question) }}
-                                    <span class="faq-toggle" aria-hidden="true"></span>
-                                </summary>
-                                <div class="prose max-w-none" style="padding:0 4px 22px;max-width:760px;">
-                                    {!! get_field('answer', $question->ID) !!}
-                                </div>
-                            </details>
-                        @endforeach
-                    </div>
+                    <x-faq-list :questions="$questions" />
                 </div>
             @endforeach
 
-            {{-- Didn't find an answer? --}}
-            <div class="bg-surface flex flex-wrap gap-5 items-center justify-between" style="padding:clamp(24px,3vw,32px);">
-                <div>
-                    <h2 class="font-heading font-bold text-primary m-0 mb-1.5" style="font-size:22px;">{{ __('Nie znalazłeś odpowiedzi?', 'mikroloty') }}</h2>
-                    <p class="m-0 text-ink-3" style="font-size:15px;">{{ __('Napisz do nas - chętnie pomożemy postawić pierwsze kroki w sporcie mikrolotowym.', 'mikroloty') }}</p>
-                </div>
-                <a href="{{ $contactUrl }}" class="btn btn-primary whitespace-nowrap">{{ __('Skontaktuj się', 'mikroloty') }}</a>
-            </div>
+            <x-contact-box :title="__('Nie znalazłeś odpowiedzi?', 'mikroloty')" :url="$contactUrl" />
         </div></div>
     </section>
 @endsection

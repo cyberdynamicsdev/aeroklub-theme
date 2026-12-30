@@ -46,6 +46,24 @@
             "ui": 1
         },
         {
+            "key": "field_competition_signup_url",
+            "label": "Link do zapisów",
+            "name": "signup_url",
+            "type": "url",
+            "required": 0,
+            "instructions": "Przycisk „Zapisz się” pokaże się do dnia końca zgłoszeń, a najpóźniej do startu zawodów."
+        },
+        {
+            "key": "field_competition_signup_deadline",
+            "label": "Zgłoszenia do",
+            "name": "signup_deadline",
+            "type": "date_picker",
+            "required": 0,
+            "display_format": "d.m.Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
             "key": "field_competition_live_url",
             "label": "Link do wyników na żywo",
             "name": "live_url",
@@ -122,6 +140,21 @@
                     "mime_types": "pdf"
                 }
             ]
+        },
+        {
+            "key": "field_competition_related_posts",
+            "label": "Powiązane aktualności",
+            "name": "related_posts",
+            "type": "post_object",
+            "post_type": [
+                "post"
+            ],
+            "multiple": 1,
+            "return_format": "id",
+            "ui": 1,
+            "allow_null": 1,
+            "required": 0,
+            "instructions": "Np. zaproszenie, pismo organizacyjne, wyniki."
         }
     ],
     "location": [
@@ -142,5 +175,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798543420
+    "modified": 1798572021
 }

@@ -1,0 +1,83 @@
+{
+    "key": "group_announcement",
+    "title": "Ogłoszenie",
+    "fields": [
+        {
+            "key": "field_announcement_active",
+            "label": "Pokaż ogłoszenie",
+            "name": "announcement_active",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "instructions": "Baner na stronie głównej pod zdjęciem i wąski pasek na górze podstron."
+        },
+        {
+            "key": "field_announcement_title",
+            "label": "Nazwa wydarzenia",
+            "name": "announcement_title",
+            "type": "text",
+            "required": 1
+        },
+        {
+            "key": "field_announcement_details",
+            "label": "Data i miejsce",
+            "name": "announcement_details",
+            "type": "text",
+            "placeholder": "np. 9-21 sierpnia 2027, Lotnisko Rudniki"
+        },
+        {
+            "key": "field_announcement_url",
+            "label": "Link",
+            "name": "announcement_url",
+            "type": "url",
+            "required": 1
+        },
+        {
+            "key": "field_announcement_image",
+            "label": "Baner na komputer",
+            "name": "announcement_image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "2320 x 320 px, JPG. Bez obrazka na stronie głównej pokaże się pasek."
+        },
+        {
+            "key": "field_announcement_image_mobile",
+            "label": "Baner na telefon",
+            "name": "announcement_image_mobile",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "1080 x 1080 px, JPG."
+        },
+        {
+            "key": "field_announcement_until",
+            "label": "Pokazuj do",
+            "name": "announcement_until",
+            "type": "date_picker",
+            "display_format": "d.m.Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "instructions": "Ostatni dzień, potem ogłoszenie zniknie samo. Puste - bez końca."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "settings-announcement"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1798572021
+}

@@ -1,3 +1,4 @@
+@includeWhen(! is_front_page(), 'partials.announcement-bar')
 @php
     $barPhone = get_field('bar_phone', 'option') ?: '22 55 67 300';
     $barEmail = get_field('bar_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
@@ -34,12 +35,17 @@
     </div>
 </div>
 
-{{-- Sticky header --}}
-<header class="md:sticky md:top-0 z-50 bg-white border-b border-line">
-    <div class="container-site flex flex-wrap items-center justify-between gap-x-7 gap-y-3 py-4">
+{{-- Sticky header. Below 1024px the menu is folded under a button. --}}
+<header class="md:sticky md:top-0 z-50 bg-white border-b border-line" x-data="{ open: false }" @keydown.escape="open = false">
+    <div class="container-site flex flex-wrap items-center justify-between gap-x-3 lg:gap-x-7 gap-y-3 py-3 md:py-4">
         <x-logo variant="nav" />
 
-        <nav class="flex flex-wrap items-center gap-x-7 gap-y-2" aria-label="{{ __('Menu główne', 'mikroloty') }}">
+        <button type="button" class="lg:hidden inline-flex items-center gap-2 min-h-[44px] uppercase text-ink cursor-pointer" style="font-size:17px;" aria-expanded="false" :aria-expanded="open.toString()" aria-controls="main-menu" @click="open = ! open">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path x-show="! open" d="M3 6h18M3 12h18M3 18h18" /><path x-show="open" x-cloak d="M5 5l14 14M19 5L5 19" /></svg>
+            {{ __('Menu', 'mikroloty') }}
+        </button>
+
+        <nav id="main-menu" class="max-lg:hidden max-lg:basis-full flex flex-wrap items-center gap-x-7 gap-y-2" :class="{ 'max-lg:hidden': ! open }" aria-label="{{ __('Menu główne', 'mikroloty') }}">
             @if (has_nav_menu('primary_navigation'))
                 {!! wp_nav_menu([
                     'theme_location' => 'primary_navigation',
@@ -49,14 +55,23 @@
                     'echo' => false,
                 ]) !!}
             @else
+                {{-- Until a menu is set in the panel. Items without an existing page are left out. --}}
+                @php
+                    $menu = array_filter([
+                        'Jak zacząć' => [mikroloty_page_url('jak-zaczac'), is_page('jak-zaczac')],
+                        'Zawody' => [get_post_type_archive_link('competition'), is_post_type_archive('competition') || is_singular('competition')],
+                        'Kadra' => [get_post_type_archive_link('athlete'), is_post_type_archive('athlete') || is_tax('sezon')],
+                        'Aktualności' => [mikroloty_news_url(), is_home() || is_singular('post') || is_category()],
+                        'Dokumenty' => [mikroloty_page_url('dokumenty'), is_page('dokumenty')],
+                        'Galeria' => [get_post_type_archive_link('album'), is_post_type_archive('album') || is_singular('album')],
+                        'O komisji' => [mikroloty_page_url('o-komisji'), is_page('o-komisji')],
+                        'Kontakt' => [mikroloty_page_url('kontakt'), is_page('kontakt')],
+                    ], fn ($item) => $item[0]);
+                @endphp
                 <ul class="primary-menu">
-                    <li><a href="{{ get_post_type_archive_link('post') ?: home_url('/') }}">Aktualności</a></li>
-                    <li><a href="#">O komisji</a></li>
-                    <li><a href="{{ get_post_type_archive_link('competition') ?: '#' }}">Zawody</a></li>
-                    <li><a href="{{ get_post_type_archive_link('athlete') ?: '#' }}">Kadra</a></li>
-                    <li><a href="{{ get_post_type_archive_link('document') ?: '#' }}">Dokumenty</a></li>
-                    <li><a href="{{ get_post_type_archive_link('album') ?: '#' }}">Galeria</a></li>
-                    <li><a href="#">Jak zacząć</a></li>
+                    @foreach ($menu as $label => [$url, $isCurrent])
+                        <li @class(['current-menu-item' => $isCurrent])><a href="{{ $url }}" @if ($isCurrent) aria-current="page" @endif>{{ $label }}</a></li>
+                    @endforeach
                 </ul>
             @endif
 

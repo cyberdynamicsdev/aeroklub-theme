@@ -11,6 +11,9 @@
             $location = get_field('location');
             $results = get_field('results') ?: [];
             $documents = get_field('documents') ?: [];
+            $signupUrl = mikroloty_competition_signup_url(get_the_ID());
+            $deadline = $state === 'planned' ? mikroloty_date_range(get_field('signup_deadline')) : '';
+            $related = array_filter((array) get_field('related_posts'), fn ($id) => $id && get_post_status($id) === 'publish');
         @endphp
 
         <x-page-header
@@ -28,6 +31,16 @@
             @if ($liveUrl)
                 <a href="{{ esc_url($liveUrl) }}" target="_blank" rel="noopener" class="btn btn-primary mt-7">{{ __('Śledź na żywo', 'mikroloty') }}</a>
             @endif
+            @if ($signupUrl || $deadline)
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-7">
+                    @if ($signupUrl)
+                        <a href="{{ esc_url($signupUrl) }}" target="_blank" rel="noopener" class="btn btn-primary">{{ __('Zapisz się', 'mikroloty') }}</a>
+                    @endif
+                    @if ($deadline)
+                        <span style="font-size:17px;line-height:1.3;">{{ __('Zgłoszenia do', 'mikroloty') }} {{ $deadline }}</span>
+                    @endif
+                </div>
+            @endif
         </x-page-header>
 
         <section style="padding-block:clamp(32px,5vw,64px);" class="bg-white">
@@ -38,7 +51,7 @@
                     {!! get_the_post_thumbnail(get_the_ID(), 'full', ['class' => 'block w-full object-cover', 'style' => 'aspect-ratio:3/2;', 'sizes' => '(max-width: 860px) 100vw, 820px']) !!}
                 @endif
 
-                @if (! get_the_content() && ! $results && ! $documents)
+                @if ($state !== 'finished' && ! get_the_content() && ! $results && ! $documents && ! $related)
                     <p class="text-ink-3 m-0" style="font-size:17px;">{{ __('Szczegóły podamy wkrótce.', 'mikroloty') }}</p>
                 @endif
 
@@ -85,6 +98,23 @@
                                 @endif
                             @endforeach
                         </div>
+                    </div>
+                @endif
+
+                {{-- News about this competition: invitation, organisational letter, results --}}
+                @if ($related)
+                    <div>
+                        <h2 class="section-title heading-line mb-4">{{ __('Powiązane aktualności', 'mikroloty') }}</h2>
+                        <ul class="list-none m-0 p-0">
+                            @foreach ($related as $relatedId)
+                                <li class="border-b border-line">
+                                    <a href="{{ get_permalink($relatedId) }}" class="block hover:bg-surface transition-colors" style="padding:16px 8px;">
+                                        <span class="block text-ink-3" style="font-size:14.4px;line-height:1.4;">{{ get_the_date('d.m.Y', $relatedId) }}</span>
+                                        <span class="block font-heading font-semibold text-ink" style="font-size:17px;line-height:1.3;">{{ get_the_title($relatedId) }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
 

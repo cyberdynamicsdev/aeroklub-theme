@@ -10,10 +10,11 @@
         // The query already sorts past events last (see app/post-types.php).
         [$past, $upcoming] = collect($GLOBALS['wp_query']->posts)
             ->partition(fn ($post) => mikroloty_competition_state($post->ID) === 'finished');
-        $groups = array_filter([
-            __('Nadchodzące', 'mikroloty') => $upcoming->all(),
-            __('Zakończone', 'mikroloty') => $past->all(),
-        ]);
+        $groups = array_filter([__('Nadchodzące', 'mikroloty') => $upcoming->all()]);
+        foreach ($past as $post) {
+            $year = substr((string) get_post_meta($post->ID, 'start_date', true), 0, 4);
+            $groups[trim(__('Zakończone', 'mikroloty') . ' ' . $year)][] = $post;
+        }
     @endphp
 
     <section style="padding-block:clamp(40px,5vw,64px);" class="bg-white">

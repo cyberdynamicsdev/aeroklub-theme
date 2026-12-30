@@ -26,13 +26,14 @@
         ]);
 
         $topics = [
-            __('Chcę zacząć startować', 'mikroloty'),
+            'start' => __('Chcę zacząć startować', 'mikroloty'),
             __('Pytanie o zawody', 'mikroloty'),
             __('Licencje i przepisy', 'mikroloty'),
             __('Media / współpraca', 'mikroloty'),
             __('Inne', 'mikroloty'),
         ];
         $status = $_GET['contact'] ?? null;
+        $topic = $_GET['temat'] ?? null; // from "Jak zacząć"
     @endphp
 
     <x-page-header :title="$title" :crumbs="[['label' => $title]]" />
@@ -113,7 +114,7 @@
                     </div>
                     <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Temat', 'mikroloty') }}
                         <select name="subject" class="form-control">
-                            @foreach ($topics as $t)<option>{{ $t }}</option>@endforeach
+                            @foreach ($topics as $key => $t)<option @selected($key === $topic)>{{ $t }}</option>@endforeach
                         </select>
                     </label>
                     <label class="flex flex-col gap-[7px] font-semibold text-ink-2" style="font-size:15px;">{{ __('Wiadomość', 'mikroloty') }}

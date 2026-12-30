@@ -1,6 +1,6 @@
 {{--
   Wiersz zawodów: strona główna i /zawody/. Cały wiersz jest linkiem (after:inset-0),
-  przycisk leży nad nim. `actions` - pokaż „Śledź na żywo” / „Wyniki”.
+  przycisk leży nad nim. `actions` - pokaż „Zapisz się” / „Śledź na żywo” / „Wyniki”.
 --}}
 @props(['id', 'actions' => false])
 
@@ -11,6 +11,7 @@
     $badge = mikroloty_competition_badge($id);
     $state = mikroloty_competition_state($id);
     $liveUrl = $actions && $state === 'ongoing' ? get_field('live_url', $id) : '';
+    $signupUrl = $actions ? mikroloty_competition_signup_url($id) : '';
     $hasResults = $actions && $state === 'finished' && get_field('results', $id);
 @endphp
 
@@ -33,6 +34,8 @@
         </div>
         @if ($liveUrl)
             <a href="{{ esc_url($liveUrl) }}" target="_blank" rel="noopener" class="btn btn-primary relative z-[1] mt-3 sm:mt-0">{{ __('Śledź na żywo', 'mikroloty') }}</a>
+        @elseif ($signupUrl)
+            <a href="{{ esc_url($signupUrl) }}" target="_blank" rel="noopener" class="btn btn-primary relative z-[1] mt-3 sm:mt-0">{{ __('Zapisz się', 'mikroloty') }}</a>
         @elseif ($hasResults)
             <a href="{{ get_permalink($id) }}#wyniki" class="btn btn-quiet relative z-[1] mt-3 sm:mt-0">{{ __('Wyniki', 'mikroloty') }}</a>
         @endif

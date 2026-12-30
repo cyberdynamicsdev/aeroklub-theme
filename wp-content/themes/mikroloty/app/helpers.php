@@ -176,6 +176,23 @@ if (! function_exists('mikroloty_t')) {
     }
 }
 
+if (! function_exists('mikroloty_page_url')) {
+    /**
+     * Address of a published page by its slug, in the current language when
+     * Polylang is active. Null when there is no such page.
+     */
+    function mikroloty_page_url(string $slug): ?string
+    {
+        $id = get_page_by_path($slug)?->ID;
+
+        if ($id && function_exists('pll_get_post')) {
+            $id = pll_get_post($id) ?: $id;
+        }
+
+        return $id && get_post_status($id) === 'publish' ? get_permalink($id) : null;
+    }
+}
+
 if (! function_exists('mikroloty_current_season_term')) {
     /**
      * The "current" season term for a people taxonomy: the current year if it
@@ -281,5 +298,58 @@ if (! function_exists('mikroloty_post_category')) {
         }
 
         return '';
+    }
+}
+
+if (! function_exists('mikroloty_announcement')) {
+    /**
+     * Announcement from the panel, or null when it is off, incomplete or past
+     * its last day.
+     *
+     * @return array{title: string, details: string, url: string, image: int, image_mobile: int}|null
+     */
+    function mikroloty_announcement(): ?array
+    {
+        $title = (string) get_field('announcement_title', 'option');
+        $url = (string) get_field('announcement_url', 'option');
+        $until = (string) get_field('announcement_until', 'option');
+
+        if (! get_field('announcement_active', 'option') || ! $title || ! $url || ($until && $until < current_time('Ymd'))) {
+            return null;
+        }
+
+        return [
+            'title' => mikroloty_t($title),
+            'details' => (string) mikroloty_t(get_field('announcement_details', 'option')),
+            'url' => $url,
+            'image' => (int) get_field('announcement_image', 'option'),
+            'image_mobile' => (int) get_field('announcement_image_mobile', 'option'),
+        ];
+    }
+}
+
+if (! function_exists('mikroloty_competition_signup_url')) {
+    /**
+     * Sign-up link while entries are open: before the start and not after the
+     * deadline. Empty otherwise.
+     */
+    function mikroloty_competition_signup_url(int $postId): string
+    {
+        $deadline = (string) get_post_meta($postId, 'signup_deadline', true);
+        $open = mikroloty_competition_state($postId) === 'planned' && (! $deadline || $deadline >= current_time('Ymd'));
+
+        return $open ? (string) get_post_meta($postId, 'signup_url', true) : '';
+    }
+}
+
+if (! function_exists('mikroloty_start_contact_url')) {
+    /**
+     * Contact page with the "I want to start competing" topic selected.
+     */
+    function mikroloty_start_contact_url(): ?string
+    {
+        $contact = mikroloty_page_url('kontakt');
+
+        return $contact ? add_query_arg('temat', 'start', $contact) : null;
     }
 }

@@ -27,18 +27,21 @@
             </div>
         @empty
             @php
+                // Links without an existing page are left out.
+                $competitions = get_post_type_archive_link('competition');
+                $documents = mikroloty_page_url('dokumenty');
                 $fallback = [
-                    'Komisja' => ['O komisji', 'Zarząd', 'Kadra narodowa', 'Kontakt'],
-                    'Sport' => ['Kalendarz zawodów', 'Wyniki', 'Przepisy sportowe', 'Jak zacząć startować'],
-                    'Pomoc' => ['FAQ', 'Dokumenty do pobrania', 'Przydatne linki', 'aeroklubpolski.pl'],
+                    'Komisja' => ['O komisji' => mikroloty_page_url('o-komisji'), 'Zarząd' => mikroloty_page_url('zarzad'), 'Kadra narodowa' => get_post_type_archive_link('athlete'), 'Kontakt' => mikroloty_page_url('kontakt')],
+                    'Sport' => ['Kalendarz zawodów' => $competitions, 'Wyniki' => $competitions, 'Przepisy sportowe' => $documents, 'Jak zacząć startować' => mikroloty_page_url('jak-zaczac')],
+                    'Pomoc' => ['FAQ' => mikroloty_page_url('faq'), 'Dokumenty do pobrania' => $documents, 'Przydatne linki' => mikroloty_page_url('przydatne-linki'), 'aeroklub-polski.pl' => 'https://www.aeroklub-polski.pl/'],
                 ];
             @endphp
             @foreach ($fallback as $title => $links)
                 <div>
                     <h4 class="font-heading font-bold uppercase text-white mb-[18px]" style="font-size:12.5px;letter-spacing:0.12em;">{{ $title }}</h4>
                     <ul class="list-none m-0 p-0 flex flex-col gap-[11px]">
-                        @foreach ($links as $label)
-                            <li><a href="#" class="text-onprimary-2 hover:text-accent" style="font-size:14px;">{{ $label }}</a></li>
+                        @foreach (array_filter($links) as $label => $url)
+                            <li><a href="{{ $url }}" class="text-onprimary-2 hover:text-accent" style="font-size:14px;">{{ $label }}</a></li>
                         @endforeach
                     </ul>
                 </div>

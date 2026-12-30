@@ -55,14 +55,28 @@
             ],
         ]);
 
+        // Few or no upcoming events (off season): fill the panel up with the latest finished ones.
+        $upcoming = $competitionsQ->posts;
+        $finished = [];
+        if (count($upcoming) < 3) {
+            $started = get_posts([
+                'post_type' => 'competition',
+                'posts_per_page' => 10,
+                'meta_key' => 'start_date',
+                'orderby' => 'meta_value_num',
+                'order' => 'DESC',
+                'meta_query' => [['key' => 'start_date', 'value' => $today, 'compare' => '<=', 'type' => 'NUMERIC']],
+                'suppress_filters' => false,
+            ]);
+            $finished = array_slice(array_filter($started, fn ($post) => mikroloty_competition_state($post->ID) === 'finished'), 0, 4 - count($upcoming));
+        }
+
         $newsQ = new WP_Query(['post_type' => 'post', 'posts_per_page' => 3]);
 
+        $announcement = mikroloty_announcement();
+
         $currentSeason = mikroloty_current_season_term();
-        $athArgs = ['post_type' => 'athlete', 'posts_per_page' => 6, 'orderby' => 'menu_order title', 'order' => 'ASC'];
-        if ($currentSeason) {
-            $athArgs['tax_query'] = [['taxonomy' => 'sezon', 'field' => 'term_id', 'terms' => $currentSeason->term_id]];
-        }
-        $athletesQ = new WP_Query($athArgs);
+        $squad = array_slice(mikroloty_national_team($currentSeason), 0, 6);
 
         $linkUrl = fn ($link, $fallback = '#') => is_array($link) ? ($link['url'] ?? $fallback) : ($link ?: $fallback);
     @endphp
@@ -89,6 +103,24 @@
             <div class="absolute bottom-3 z-[2]" style="right:clamp(20px,4vw,40px);font-size:11px;color:rgba(255,255,255,0.45);">{{ $heroCaption }}</div>
         @endif
     </section>
+
+    {{-- ============ ANNOUNCEMENT ============ --}}
+    @if ($announcement && $announcement['image'])
+        <section class="bg-white" style="padding-top:clamp(20px,3vw,40px);">
+            <div class="container-site">
+                <a href="{{ esc_url($announcement['url']) }}" target="_blank" rel="noopener" class="block">
+                    <picture>
+                        @if ($announcement['image_mobile'])
+                            <source media="(max-width: 767px)" srcset="{{ wp_get_attachment_image_url($announcement['image_mobile'], 'full') }}" width="1080" height="1080">
+                        @endif
+                        <img src="{{ wp_get_attachment_image_url($announcement['image'], 'full') }}" width="2320" height="320" alt="{{ implode(', ', array_filter([$announcement['title'], $announcement['details']])) }}" class="block w-full h-auto" />
+                    </picture>
+                </a>
+            </div>
+        </section>
+    @else
+        @include('partials.announcement-bar')
+    @endif
 
     {{-- ============ NEWS + COMPETITION CALENDAR (panels, as in the other AP sections) ============ --}}
     <section class="bg-white" style="padding-block:clamp(40px,5vw,64px);">
@@ -137,11 +169,19 @@
             {{-- Competition calendar --}}
             <div id="competitions" class="panel">
                 <h2 class="section-title heading-line">{{ $secCompTitle }}</h2>
-                @if ($competitionsQ->have_posts())
+                @if ($upcoming || $finished)
                     <div class="flex flex-col">
-                        @foreach ($competitionsQ->posts as $competition)
+                        @foreach ($upcoming as $competition)
                             <x-competition-row :id="$competition->ID" />
                         @endforeach
+                        @if ($finished)
+                            <p @class(['font-heading font-bold text-primary m-0 mb-4', 'mt-6' => $upcoming]) style="font-size:20px;line-height:1.3;">{{ __('Ostatnio zakończone', 'mikroloty') }}</p>
+                            <div>
+                                @foreach ($finished as $competition)
+                                    <x-competition-row :id="$competition->ID" />
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 @else
                     <p class="text-ink-3 m-0">{{ __('Brak zawodów do wyświetlenia.', 'mikroloty') }}</p>
@@ -152,15 +192,15 @@
     </section>
 
     {{-- ============ CURRENT SQUAD ============ --}}
-    @if ($athletesQ->have_posts())
+    @if ($squad)
         <section id="squad" class="section-y bg-surface">
             <div class="container-site">
                 <x-section-head :title="$secSquadTitle" />
                 <div class="grid gap-x-5 gap-y-7 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-                    @while ($athletesQ->have_posts())
-                        @php $athletesQ->the_post(); @endphp                        <x-athlete-card />
-                    @endwhile
-                    @php wp_reset_postdata(); @endphp                </div>
+                    @foreach ($squad as $athlete)
+                        <x-athlete-card :id="$athlete->ID" />
+                    @endforeach
+                </div>
                 <a href="{{ get_post_type_archive_link('athlete') }}" class="btn btn-quiet btn-icon mt-9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{{ __('Pełna kadra', 'mikroloty') }}</a>
             </div>
         </section>

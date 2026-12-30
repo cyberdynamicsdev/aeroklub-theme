@@ -75,6 +75,14 @@ add_action('acf/init', function () {
     ]);
 
     acf_add_options_sub_page([
+        'page_title' => __('Ogłoszenie', 'mikroloty'),
+        'menu_title' => __('Ogłoszenie', 'mikroloty'),
+        'menu_slug' => 'settings-announcement',
+        'parent_slug' => 'theme-settings',
+        'capability' => 'edit_theme_options',
+    ]);
+
+    acf_add_options_sub_page([
         'page_title' => __('Nagłówek i stopka', 'mikroloty'),
         'menu_title' => __('Nagłówek i stopka', 'mikroloty'),
         'menu_slug' => 'settings-header-footer',

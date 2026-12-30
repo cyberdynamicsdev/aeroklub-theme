@@ -63,6 +63,10 @@ add_action('init', function () {
     $reg('Sekcja Galeria — tytuł', get_field('sec_gallery_title', 'option'));
     $reg('Sekcja Kadra — tytuł', get_field('sec_squad_title', 'option'));
 
+    // Announcement
+    $reg('Ogłoszenie — nazwa', get_field('announcement_title', 'option'));
+    $reg('Ogłoszenie — data i miejsce', get_field('announcement_details', 'option'));
+
     // Archive intros
     $reg('Archiwum Zawody — tytuł', get_field('archive_comp_title', 'option'));
     $reg('Archiwum Zawody — opis', get_field('archive_comp_lead', 'option'), true);
