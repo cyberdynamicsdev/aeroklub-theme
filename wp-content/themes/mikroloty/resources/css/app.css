@@ -383,6 +383,23 @@
   margin-bottom: 0;
 }
 
+/* Przyklejony nagłówek po przewinięciu jest niższy o 44px (logo 28 + odstępy 16).
+   Tyle samo dostaje margines, więc treść pod spodem nie skacze.
+   Poza warstwami, żeby wygrać z klasami Tailwinda w szablonie. */
+@media (min-width: 768px) {
+  .site-header.is-small { margin-bottom: 44px; }
+  .site-header.is-small .site-header-row { padding-block: 8px; }
+  .site-header.is-small .site-logo img { width: 44px; }
+  .site-header.is-small .site-logo span { font-size: 24px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .site-header,
+  .site-header-row,
+  .site-header .site-logo :is(img, span) {
+    transition: margin 0.2s linear, padding 0.2s linear, width 0.2s linear, font-size 0.2s linear;
+  }
+}
+
 /* Numeracja stron (paginate_links) */
 ul.page-numbers {
   display: flex;

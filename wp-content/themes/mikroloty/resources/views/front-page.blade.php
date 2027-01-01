@@ -118,8 +118,6 @@
                 </a>
             </div>
         </section>
-    @else
-        @include('partials.announcement-bar')
     @endif
 
     {{-- ============ NEWS + COMPETITION CALENDAR (panels, as in the other AP sections) ============ --}}

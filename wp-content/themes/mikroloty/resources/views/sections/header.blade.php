@@ -1,4 +1,4 @@
-@includeWhen(! is_front_page(), 'partials.announcement-bar')
+@include('partials.announcement-bar')
 @php
     $barPhone = get_field('bar_phone', 'option');
     $barEmail = get_field('bar_email', 'option') ?: 'komisja.mikrolotowa@aeroklubpolski.pl';
@@ -38,8 +38,8 @@
 </div>
 
 {{-- Sticky header. Below 1024px the menu is folded under a button. --}}
-<header class="md:sticky md:top-0 z-50 bg-white border-b border-line" x-data="{ open: false }" @keydown.escape="open = false">
-    <div class="container-site flex flex-wrap items-center justify-between gap-x-3 lg:gap-x-7 gap-y-3 py-3 md:py-4">
+<header class="site-header md:sticky md:top-0 z-50 bg-white border-b border-line" :class="{ 'is-small': small }" x-data="{ open: false, small: window.scrollY > 120 }" @scroll.window.passive="small = window.scrollY > 120" @keydown.escape="open = false">
+    <div class="site-header-row container-site flex flex-wrap items-center justify-between gap-x-3 lg:gap-x-7 gap-y-3 py-3 md:py-4">
         <x-logo variant="nav" />
 
         <button type="button" class="lg:hidden inline-flex items-center gap-2 min-h-[44px] uppercase text-ink cursor-pointer" style="font-size:17px;" aria-expanded="false" :aria-expanded="open.toString()" aria-controls="main-menu" @click="open = ! open">

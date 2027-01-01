@@ -9,7 +9,7 @@
             "type": "true_false",
             "ui": 1,
             "default_value": 0,
-            "instructions": "Baner na stronie głównej pod zdjęciem i wąski pasek na górze podstron."
+            "instructions": "Baner na stronie głównej pod zdjęciem i wąski pasek na górze każdej strony."
         },
         {
             "key": "field_announcement_title",
@@ -20,10 +20,10 @@
         },
         {
             "key": "field_announcement_details",
-            "label": "Data i miejsce",
+            "label": "Miejsce i data",
             "name": "announcement_details",
             "type": "text",
-            "placeholder": "np. 9-21 sierpnia 2027, Lotnisko Rudniki"
+            "placeholder": "np. Częstochowa-Rudniki, 9-21 sierpnia 2027"
         },
         {
             "key": "field_announcement_url",
@@ -79,5 +79,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1798572021
+    "modified": 1798657896
 }
