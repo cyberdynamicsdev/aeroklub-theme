@@ -21,7 +21,6 @@ namespace App;
  */
 add_filter('pll_get_post_types', function ($post_types, $is_settings) {
     return array_merge($post_types, [
-        'competition' => 'competition',
         'athlete' => 'athlete',
         'judge' => 'judge',
         'document' => 'document',

@@ -28,7 +28,7 @@
         @empty
             @php
                 // Links without an existing page are left out.
-                $competitions = get_post_type_archive_link('competition');
+                $competitions = mikroloty_competitions_url();
                 $documents = mikroloty_page_url('dokumenty');
                 $contact = mikroloty_page_url('kontakt');
                 // Chosen in the panel; a document without a file leads to the documents page.
@@ -38,8 +38,7 @@
                 }
                 $fallback = [
                     'Regulaminy' => $regulations,
-                    // TODO: link the current cup from FlyResult Competitions (series) once the theme uses the plugin.
-                    'Sport' => ['Kalendarz zawodów' => $competitions, 'Puchar Polski' => mikroloty_page_url('ranking'), 'Jak zacząć startować' => mikroloty_page_url('jak-zaczac')],
+                    'Sport' => ['Kalendarz zawodów' => $competitions, 'Puchar Polski' => mikroloty_cup_url(), 'Jak zacząć startować' => mikroloty_page_url('jak-zaczac')],
                     'Pomoc' => ['Kontakt' => $contact, 'FAQ' => mikroloty_page_url('faq'), 'Dokumenty do pobrania' => $documents],
                 ];
             @endphp

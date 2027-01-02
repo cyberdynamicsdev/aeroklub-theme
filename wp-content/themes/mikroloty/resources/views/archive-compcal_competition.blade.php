@@ -7,13 +7,12 @@
         :crumbs="[['label' => __('Zawody', 'mikroloty')]]" />
 
     @php
-        // The query already sorts past events last (see app/post-types.php).
-        [$past, $upcoming] = collect($GLOBALS['wp_query']->posts)
-            ->partition(fn ($post) => mikroloty_competition_state($post->ID) === 'finished');
+        // The plugin already sorts past events last.
+        $competitions = array_filter(array_map(fn ($post) => mikroloty_competition($post->ID), $GLOBALS['wp_query']->posts));
+        [$past, $upcoming] = collect($competitions)->partition(fn ($competition) => $competition['group'] === 'past');
         $groups = array_filter([__('Nadchodzące', 'mikroloty') => $upcoming->all()]);
-        foreach ($past as $post) {
-            $year = substr((string) get_post_meta($post->ID, 'start_date', true), 0, 4);
-            $groups[trim(__('Zakończone', 'mikroloty') . ' ' . $year)][] = $post;
+        foreach ($past as $competition) {
+            $groups[trim(__('Zakończone', 'mikroloty') . ' ' . substr((string) $competition['start_date'], 0, 4))][] = $competition;
         }
     @endphp
 
@@ -24,7 +23,7 @@
                     <x-section-head :title="$title" />
                     <div>
                         @foreach ($competitions as $competition)
-                            <x-competition-row :id="$competition->ID" actions />
+                            <x-competition-row :id="$competition['id']" actions />
                         @endforeach
                     </div>
                 </div>

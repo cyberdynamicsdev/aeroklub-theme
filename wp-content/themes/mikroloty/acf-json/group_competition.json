@@ -1,50 +1,7 @@
 {
     "key": "group_competition",
-    "title": "Zawody — szczegóły",
+    "title": "Zapisy i aktualności",
     "fields": [
-        {
-            "key": "field_competition_start_date",
-            "label": "Data rozpoczęcia",
-            "name": "start_date",
-            "type": "date_picker",
-            "required": 1,
-            "display_format": "d.m.Y",
-            "return_format": "Ymd",
-            "first_day": 1
-        },
-        {
-            "key": "field_competition_end_date",
-            "label": "Data zakończenia",
-            "name": "end_date",
-            "type": "date_picker",
-            "required": 0,
-            "display_format": "d.m.Y",
-            "return_format": "Ymd",
-            "first_day": 1
-        },
-        {
-            "key": "field_competition_location",
-            "label": "Miejsce",
-            "name": "location",
-            "type": "text",
-            "required": 0,
-            "placeholder": "np. Lotnisko Aleksandrowice, Bielsko-Biała"
-        },
-        {
-            "key": "field_competition_status",
-            "label": "Status",
-            "name": "status",
-            "type": "select",
-            "required": 1,
-            "choices": {
-                "planned": "Planowane",
-                "ongoing": "W trakcie",
-                "finished": "Zakończone"
-            },
-            "default_value": "planned",
-            "return_format": "value",
-            "ui": 1
-        },
         {
             "key": "field_competition_signup_url",
             "label": "Link do zapisów",
@@ -62,84 +19,6 @@
             "display_format": "d.m.Y",
             "return_format": "Ymd",
             "first_day": 1
-        },
-        {
-            "key": "field_competition_live_url",
-            "label": "Link do wyników na żywo",
-            "name": "live_url",
-            "type": "url",
-            "required": 0,
-            "instructions": "Np. strona zawodów w flyresult.com. Przycisk „Śledź na żywo” pokaże się w czasie zawodów, tylko gdy link jest wpisany."
-        },
-        {
-            "key": "field_competition_flyresult_id",
-            "label": "ID w flyresult.com",
-            "name": "flyresult_id",
-            "type": "text",
-            "required": 0,
-            "instructions": "ID zawodów w serwisie flyresult.com — do przyszłej integracji z API. Zostaw puste, jeśli wyniki wpisujesz ręcznie poniżej."
-        },
-        {
-            "key": "field_competition_results",
-            "label": "Wyniki",
-            "name": "results",
-            "type": "repeater",
-            "instructions": "Wpisuj ręcznie tylko gdy brak integracji z flyresult.com.",
-            "layout": "table",
-            "button_label": "Dodaj wynik",
-            "sub_fields": [
-                {
-                    "key": "field_competition_result_place",
-                    "label": "Miejsce",
-                    "name": "place",
-                    "type": "number",
-                    "required": 1,
-                    "min": 1
-                },
-                {
-                    "key": "field_competition_result_pilot",
-                    "label": "Pilot",
-                    "name": "pilot",
-                    "type": "text",
-                    "required": 1
-                },
-                {
-                    "key": "field_competition_result_score",
-                    "label": "Wynik",
-                    "name": "score",
-                    "type": "text",
-                    "required": 0,
-                    "instructions": "np. punkty, czas, dystans"
-                }
-            ]
-        },
-        {
-            "key": "field_competition_documents",
-            "label": "Dokumenty zawodów",
-            "name": "documents",
-            "type": "repeater",
-            "instructions": "Regulaminy, listy startowe, komunikaty — pliki PDF przypięte do tych zawodów.",
-            "layout": "table",
-            "button_label": "Dodaj dokument",
-            "sub_fields": [
-                {
-                    "key": "field_competition_document_name",
-                    "label": "Nazwa",
-                    "name": "name",
-                    "type": "text",
-                    "required": 1
-                },
-                {
-                    "key": "field_competition_document_file",
-                    "label": "Plik PDF",
-                    "name": "file",
-                    "type": "file",
-                    "required": 1,
-                    "return_format": "array",
-                    "library": "all",
-                    "mime_types": "pdf"
-                }
-            ]
         },
         {
             "key": "field_competition_related_posts",
@@ -162,7 +41,7 @@
             {
                 "param": "post_type",
                 "operator": "==",
-                "value": "competition"
+                "value": "compcal_competition"
             }
         ]
     ],
@@ -175,5 +54,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1798572021
+    "modified": 1798848000
 }

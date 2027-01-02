@@ -7,6 +7,8 @@
             $tag = mikroloty_post_category(get_the_ID());
             $archiveUrl = mikroloty_news_url() ?: home_url('/');
 
+            $competitions = post_password_required() ? [] : mikroloty_post_competitions(get_the_ID());
+
             // Same category first, topped up with the latest news.
             $categoryIds = array_diff(wp_get_post_categories(get_the_ID()), [(int) get_option('default_category')]);
             $relatedArgs = ['posts_per_page' => 3, 'fields' => 'ids', 'suppress_filters' => false];
@@ -41,6 +43,17 @@
                     <div class="prose prose-lg max-w-none mt-8 prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary prose-a:text-primary">
                         @php the_content(); @endphp
                     </div>
+
+                    @if ($competitions)
+                        <div class="mt-12">
+                            <h2 class="section-title heading-line mb-6">{{ __('Zawody', 'mikroloty') }}</h2>
+                            <div>
+                                @foreach ($competitions as $competition)
+                                    <x-competition-row :id="$competition" actions />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
 
                     <div class="flex flex-wrap gap-4 items-center justify-between mt-12">
                         <a href="{{ $archiveUrl }}" class="btn btn-quiet">{{ __('Wróć do aktualności', 'mikroloty') }}</a>

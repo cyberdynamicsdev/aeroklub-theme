@@ -30,46 +30,9 @@
         $secSquadTitle = mikroloty_t(get_field('sec_squad_title', 'option') ?: 'Kadra narodowa');
 
         // --- Queries ---
-        // Upcoming only: ongoing, or planned and not over yet (a stale "planned" status must not linger).
-        $today = current_time('Ymd');
-        $competitionsQ = new WP_Query([
-            'post_type' => 'competition',
-            'posts_per_page' => 5,
-            'orderby' => 'start',
-            'order' => 'ASC',
-            'meta_query' => [
-                'start' => ['key' => 'start_date', 'compare' => 'EXISTS', 'type' => 'NUMERIC'],
-                [
-                    'relation' => 'OR',
-                    ['key' => 'status', 'value' => 'ongoing'],
-                    [
-                        'relation' => 'AND',
-                        ['key' => 'status', 'value' => 'planned'],
-                        [
-                            'relation' => 'OR',
-                            ['key' => 'start_date', 'value' => $today, 'compare' => '>=', 'type' => 'NUMERIC'],
-                            ['key' => 'end_date', 'value' => $today, 'compare' => '>=', 'type' => 'NUMERIC'],
-                        ],
-                    ],
-                ],
-            ],
-        ]);
-
+        $upcoming = function_exists('compcal_get_upcoming') ? array_column(compcal_get_upcoming(5), 'id') : [];
         // Few or no upcoming events (off season): fill the panel up with the latest finished ones.
-        $upcoming = $competitionsQ->posts;
-        $finished = [];
-        if (count($upcoming) < 3) {
-            $started = get_posts([
-                'post_type' => 'competition',
-                'posts_per_page' => 10,
-                'meta_key' => 'start_date',
-                'orderby' => 'meta_value_num',
-                'order' => 'DESC',
-                'meta_query' => [['key' => 'start_date', 'value' => $today, 'compare' => '<=', 'type' => 'NUMERIC']],
-                'suppress_filters' => false,
-            ]);
-            $finished = array_slice(array_filter($started, fn ($post) => mikroloty_competition_state($post->ID) === 'finished'), 0, 4 - count($upcoming));
-        }
+        $finished = count($upcoming) < 3 ? mikroloty_finished_competitions(4 - count($upcoming)) : [];
 
         $newsQ = new WP_Query(['post_type' => 'post', 'posts_per_page' => 3]);
 
@@ -94,7 +57,7 @@
                 <p class="text-white m-0 mb-[34px]" style="font-size:clamp(15px,1.5vw,18px);line-height:1.65;max-width:540px;">{{ $heroLead }}</p>
                 <div class="flex flex-wrap items-center gap-3.5">
                     <a href="{{ $linkUrl($btn1Link, home_url('/jak-zaczac/')) }}" class="btn btn-primary">{{ $btn1Label }}</a>
-                    <a href="{{ $linkUrl($btn2Link, get_post_type_archive_link('competition')) }}" class="btn btn-secondary">{{ $btn2Label }}</a>
+                    <a href="{{ $linkUrl($btn2Link, mikroloty_competitions_url() ?: home_url('/')) }}" class="btn btn-secondary">{{ $btn2Label }}</a>
                 </div>
             </div>
         </div>
@@ -170,13 +133,13 @@
                 @if ($upcoming || $finished)
                     <div class="flex flex-col">
                         @foreach ($upcoming as $competition)
-                            <x-competition-row :id="$competition->ID" />
+                            <x-competition-row :id="$competition" />
                         @endforeach
                         @if ($finished)
                             <p @class(['font-heading font-bold text-primary m-0 mb-4', 'mt-6' => $upcoming]) style="font-size:20px;line-height:1.3;">{{ __('Ostatnio zakończone', 'mikroloty') }}</p>
                             <div>
                                 @foreach ($finished as $competition)
-                                    <x-competition-row :id="$competition->ID" />
+                                    <x-competition-row :id="$competition" />
                                 @endforeach
                             </div>
                         @endif
@@ -184,7 +147,7 @@
                 @else
                     <p class="text-ink-3 m-0">{{ __('Brak zawodów do wyświetlenia.', 'mikroloty') }}</p>
                 @endif
-                <a href="{{ get_post_type_archive_link('competition') }}" class="panel-btn btn btn-quiet btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{{ __('Pełny kalendarz', 'mikroloty') }}</a>
+                <a href="{{ mikroloty_competitions_url() ?: home_url('/') }}" class="panel-btn btn btn-quiet btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{{ __('Pełny kalendarz', 'mikroloty') }}</a>
             </div>
         </div>
     </section>

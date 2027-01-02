@@ -39,7 +39,7 @@ if (! function_exists('mikroloty_month_abbr')) {
 
 if (! function_exists('mikroloty_date_range')) {
     /**
-     * Formats a competition date range from ACF fields (Ymd format).
+     * Formats a date range (Ymd as in ACF, or Y-m-d).
      * Examples: "18-20 lipca 2026", "28 czerwca - 2 lipca 2026", "5 września 2026".
      */
     function mikroloty_date_range($start, $end = null): string
@@ -47,6 +47,8 @@ if (! function_exists('mikroloty_date_range')) {
         if (! $start) {
             return '';
         }
+
+        [$start, $end] = str_replace('-', '', [(string) $start, (string) $end]);
 
         $ds = \DateTime::createFromFormat('Ymd', (string) $start);
         if (! $ds) {
@@ -99,6 +101,10 @@ if (! function_exists('mikroloty_competition_status')) {
                 'label' => __('Zakończone', 'mikroloty'),
                 'classes' => 'bg-primary-light text-white',
             ],
+            'cancelled' => [
+                'label' => __('Odwołane', 'mikroloty'),
+                'classes' => 'bg-ink text-white',
+            ],
             default => [
                 'label' => __('Planowane', 'mikroloty'),
                 'classes' => 'bg-white text-primary border border-line-2',
@@ -107,49 +113,122 @@ if (! function_exists('mikroloty_competition_status')) {
     }
 }
 
-if (! function_exists('mikroloty_competition_state')) {
+if (! function_exists('mikroloty_competition')) {
     /**
-     * Status from the panel, except that "planned" follows the dates by itself:
-     * "ongoing" between start and end, "finished" afterwards. Keep in sync with
-     * the archive order in post-types.php.
+     * Competition from the FlyResult Competitions plugin. Null when it does not
+     * exist or the plugin is off. The status comes from the panel or from
+     * synchronisation and is never guessed from the dates.
      */
-    function mikroloty_competition_state(int $postId): string
+    function mikroloty_competition(int $postId): ?array
     {
-        $status = (string) get_post_meta($postId, 'status', true) ?: 'planned';
-        $start = (string) get_post_meta($postId, 'start_date', true);
-        $end = (string) get_post_meta($postId, 'end_date', true) ?: $start;
-        $today = current_time('Ymd');
+        return function_exists('compcal_get_competition') ? compcal_get_competition($postId) : null;
+    }
+}
 
-        if ($status !== 'planned' || ! $start || $start > $today) {
-            return $status;
+if (! function_exists('mikroloty_competitions_url')) {
+    /**
+     * URL of the competition calendar. Null when the plugin is off.
+     */
+    function mikroloty_competitions_url(): ?string
+    {
+        return function_exists('compcal_get_archive_url') ? (compcal_get_archive_url() ?: null) : null;
+    }
+}
+
+if (! function_exists('mikroloty_finished_competitions')) {
+    /**
+     * IDs of the latest finished competitions, newest first.
+     *
+     * @return int[]
+     */
+    function mikroloty_finished_competitions(int $limit): array
+    {
+        if ($limit < 1 || ! post_type_exists('compcal_competition')) {
+            return [];
         }
 
-        return $today <= $end ? 'ongoing' : 'finished';
+        // The plugin has no function for this, so its fields are read directly.
+        return get_posts([
+            'post_type' => 'compcal_competition',
+            'posts_per_page' => $limit,
+            'fields' => 'ids',
+            'meta_key' => '_compcal_start_date',
+            'orderby' => 'meta_value',
+            'order' => 'DESC',
+            'meta_query' => [['key' => '_compcal_status', 'value' => 'finished']],
+            'suppress_filters' => false,
+        ]);
+    }
+}
+
+if (! function_exists('mikroloty_cup_url')) {
+    /**
+     * URL of the cup of the latest season. Until there is one: the page with
+     * the old ranking.
+     */
+    function mikroloty_cup_url(): ?string
+    {
+        $cups = post_type_exists('compcal_series') ? get_posts([
+            'post_type' => 'compcal_series',
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+            'meta_key' => '_compcal_series_season',
+            'orderby' => 'meta_value',
+            'order' => 'DESC',
+            'meta_query' => [['key' => '_compcal_series_format', 'value' => 'cup']],
+            'suppress_filters' => false,
+        ]) : [];
+
+        return $cups ? get_permalink($cups[0]) : mikroloty_page_url('ranking');
+    }
+}
+
+if (! function_exists('mikroloty_points')) {
+    /**
+     * Points without needless zeros: "68", "12,5", "9 096,1". Some Polish language
+     * packs lack the thousands separator, and the default one is a comma as well.
+     */
+    function mikroloty_points(float $points): string
+    {
+        global $wp_locale;
+
+        $decimals = strlen(rtrim(substr(strrchr(number_format($points, 3, '.', ''), '.'), 1), '0'));
+        $decimalPoint = $wp_locale->number_format['decimal_point'];
+        $thousands = $wp_locale->number_format['thousands_sep'];
+
+        return number_format($points, $decimals, $decimalPoint, $thousands === $decimalPoint ? "\u{A0}" : $thousands);
+    }
+}
+
+if (! function_exists('mikroloty_score')) {
+    /**
+     * Result as typed, with a space between thousands: "4 305,9". Anything that
+     * is not a plain number ("DNF", a time, a distance) stays as it is.
+     */
+    function mikroloty_score(string $score): string
+    {
+        return preg_match('/^(\d{4,})([.,]\d+)?$/', $score, $m)
+            ? number_format((float) $m[1], 0, '', "\u{A0}").($m[2] ?? '')
+            : $score;
     }
 }
 
 if (! function_exists('mikroloty_competition_badge')) {
     /**
-     * Calendar label: "ongoing", or a countdown in the last 14 days before the
-     * start. In season there is an event about every two weeks, so usually only
-     * the nearest one is marked. Null = no label.
+     * Calendar label: "ongoing", "cancelled", or a countdown in the last 14 days
+     * before the start. In season there is an event about every two weeks, so
+     * usually only the nearest one is marked. Null = no label.
      *
      * @return array{label: string, classes: string}|null
      */
-    function mikroloty_competition_badge(int $postId, int $maxDays = 14): ?array
+    function mikroloty_competition_badge(array $competition, int $maxDays = 14): ?array
     {
-        $state = mikroloty_competition_state($postId);
-        if ($state === 'ongoing') {
-            return mikroloty_competition_status($state);
+        if (in_array($competition['status'], ['ongoing', 'cancelled'], true)) {
+            return mikroloty_competition_status($competition['status']);
         }
 
-        $start = \DateTime::createFromFormat('!Ymd', (string) get_post_meta($postId, 'start_date', true));
-        if ($state !== 'planned' || ! $start) {
-            return null;
-        }
-
-        $days = (int) \DateTime::createFromFormat('!Ymd', current_time('Ymd'))->diff($start)->format('%r%a');
-        if ($days < 1 || $days > $maxDays) {
+        $days = $competition['days_to_start'];
+        if ($competition['status'] !== 'planned' || $days === null || $days < 1 || $days > $maxDays) {
             return null;
         }
 
@@ -328,17 +407,47 @@ if (! function_exists('mikroloty_announcement')) {
     }
 }
 
+if (! function_exists('mikroloty_post_competitions')) {
+    /**
+     * IDs of competitions that have the given news post in "Powiązane
+     * aktualności", latest first.
+     *
+     * @return int[]
+     */
+    function mikroloty_post_competitions(int $postId): array
+    {
+        if (! post_type_exists('compcal_competition')) {
+            return [];
+        }
+
+        // LIKE narrows the list down, in_array() decides: the IDs are stored as a serialized array.
+        $ids = get_posts([
+            'post_type' => 'compcal_competition',
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'meta_query' => [['key' => 'related_posts', 'value' => (string) $postId, 'compare' => 'LIKE']],
+            'suppress_filters' => false,
+        ]);
+        $ids = array_filter($ids, fn ($id) => in_array($postId, array_map('intval', (array) get_post_meta($id, 'related_posts', true)), true));
+        usort($ids, fn ($a, $b) => strcmp((string) mikroloty_competition($b)['start_date'], (string) mikroloty_competition($a)['start_date']));
+
+        return $ids;
+    }
+}
+
 if (! function_exists('mikroloty_competition_signup_url')) {
     /**
      * Sign-up link while entries are open: before the start and not after the
      * deadline. Empty otherwise.
      */
-    function mikroloty_competition_signup_url(int $postId): string
+    function mikroloty_competition_signup_url(array $competition): string
     {
-        $deadline = (string) get_post_meta($postId, 'signup_deadline', true);
-        $open = mikroloty_competition_state($postId) === 'planned' && (! $deadline || $deadline >= current_time('Ymd'));
+        $deadline = (string) get_post_meta($competition['id'], 'signup_deadline', true);
+        $open = $competition['status'] === 'planned'
+            && ($competition['days_to_start'] === null || $competition['days_to_start'] > 0)
+            && (! $deadline || $deadline >= current_time('Ymd'));
 
-        return $open ? (string) get_post_meta($postId, 'signup_url', true) : '';
+        return $open ? (string) get_post_meta($competition['id'], 'signup_url', true) : '';
     }
 }
 

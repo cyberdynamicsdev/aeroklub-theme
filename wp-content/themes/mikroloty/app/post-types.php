@@ -4,75 +4,19 @@
  * Custom Post Type registration.
  *
  * Data model (post-type keys are English; rewrite slugs stay Polish for SEO):
- *  - competition — event calendar and results
  *  - athlete     — one post per national-squad athlete (Kadra list + profile)
  *  - document    — downloadable PDF files
  *  - faq         — questions and answers
  *  - album       — photo gallery albums
  *  - news        — native WordPress posts + categories (Zawody / Kadra / Komisja / Szkolenie)
  *
+ * Competitions and cups come from the FlyResult Competitions plugin
+ * (compcal_competition, compcal_series).
+ *
  * Fields are provided by ACF Pro (see app/acf.php and the acf-json/ directory).
  */
 
 namespace App;
-
-/**
- * CPT: Competition — calendar and results.
- */
-add_action('init', function () {
-    register_post_type('competition', [
-        'labels' => [
-            'name' => __('Zawody', 'mikroloty'),
-            'singular_name' => __('Zawody', 'mikroloty'),
-            'menu_name' => __('Zawody', 'mikroloty'),
-            'add_new' => __('Dodaj zawody', 'mikroloty'),
-            'add_new_item' => __('Dodaj nowe zawody', 'mikroloty'),
-            'edit_item' => __('Edytuj zawody', 'mikroloty'),
-            'view_item' => __('Zobacz zawody', 'mikroloty'),
-            'search_items' => __('Szukaj zawodów', 'mikroloty'),
-            'not_found' => __('Nie znaleziono zawodów', 'mikroloty'),
-            'all_items' => __('Wszystkie zawody', 'mikroloty'),
-            'archives' => __('Kalendarz zawodów', 'mikroloty'),
-        ],
-        'public' => true,
-        'has_archive' => true,
-        'menu_position' => 20,
-        'menu_icon' => 'dashicons-awards',
-        'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'revisions'],
-        'rewrite' => ['slug' => 'zawody', 'with_front' => false],
-        'show_in_rest' => true,
-    ]);
-}, 10);
-
-/**
- * Competition archive order: ongoing and upcoming first (nearest on top), then
- * past ones (latest on top). Undated ones close the first group. Done in SQL so that it also holds
- * across pages.
- */
-add_filter('posts_clauses', function (array $clauses, \WP_Query $query): array {
-    if (is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive('competition')) {
-        return $clauses;
-    }
-
-    global $wpdb;
-
-    foreach (['start' => 'start_date', 'end' => 'end_date', 'status' => 'status'] as $alias => $key) {
-        $clauses['join'] .= $wpdb->prepare(
-            " LEFT JOIN {$wpdb->postmeta} AS comp_{$alias} ON comp_{$alias}.post_id = {$wpdb->posts}.ID AND comp_{$alias}.meta_key = %s",
-            $key
-        );
-    }
-
-    $start = "COALESCE(comp_start.meta_value, '')";
-    $end = "COALESCE(NULLIF(comp_end.meta_value, ''), {$start})";
-    $status = "COALESCE(comp_status.meta_value, '')";
-    $past = $wpdb->prepare("({$status} = 'finished' OR ({$status} <> 'ongoing' AND {$end} <> '' AND {$end} < %s))", current_time('Ymd'));
-
-    $clauses['groupby'] = "{$wpdb->posts}.ID";
-    $clauses['orderby'] = "{$past} ASC, ({$start} = '') ASC, CASE WHEN {$past} THEN '' ELSE {$start} END ASC, {$start} DESC, {$wpdb->posts}.ID DESC";
-
-    return $clauses;
-}, 10, 2);
 
 /**
  * People CPTs shown together on one "Kadra" page (per season):

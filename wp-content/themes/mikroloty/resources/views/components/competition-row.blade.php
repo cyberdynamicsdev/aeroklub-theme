@@ -5,16 +5,17 @@
 @props(['id', 'actions' => false])
 
 @php
-    $startRaw = (string) get_post_meta($id, 'start_date', true);
-    $start = \DateTime::createFromFormat('!Ymd', $startRaw);
-    $meta = array_filter([mikroloty_date_range($startRaw, get_post_meta($id, 'end_date', true)), get_field('location', $id)]);
-    $badge = mikroloty_competition_badge($id);
-    $state = mikroloty_competition_state($id);
-    $liveUrl = $actions && $state === 'ongoing' ? get_field('live_url', $id) : '';
-    $signupUrl = $actions ? mikroloty_competition_signup_url($id) : '';
-    $hasResults = $actions && $state === 'finished' && get_field('results', $id);
+    $competition = mikroloty_competition((int) $id);
+    $start = \DateTime::createFromFormat('!Y-m-d', (string) ($competition['start_date'] ?? ''));
+    $meta = $competition ? array_filter([mikroloty_date_range($competition['start_date'], $competition['end_date']), $competition['location']]) : [];
+    $badge = $competition ? mikroloty_competition_badge($competition) : null;
+    $status = $competition['status'] ?? '';
+    $liveUrl = $actions && $status === 'ongoing' ? $competition['external_url'] : '';
+    $signupUrl = $actions && $competition ? mikroloty_competition_signup_url($competition) : '';
+    $hasResults = $actions && $status === 'finished' && $competition['has_results'];
 @endphp
 
+@if ($competition)
 <article class="group relative flex items-center gap-4 py-4 border-t border-line first:border-t-0 first:pt-0">
     <div class="flex-none self-start sm:self-center bg-primary text-white text-center font-heading font-bold" style="width:60px;padding:9px 0 8px;">
         <span class="block" style="font-size:24px;line-height:1;">{{ $start ? $start->format('j') : '-' }}</span>
@@ -41,3 +42,4 @@
         @endif
     </div>
 </article>
+@endif

@@ -61,7 +61,7 @@
                 @php
                     $menu = array_filter([
                         'Jak zacząć' => [mikroloty_page_url('jak-zaczac'), is_page('jak-zaczac')],
-                        'Zawody' => [get_post_type_archive_link('competition'), is_post_type_archive('competition') || is_singular('competition')],
+                        'Zawody' => [mikroloty_competitions_url(), is_post_type_archive(['compcal_competition', 'compcal_series']) || is_singular(['compcal_competition', 'compcal_series'])],
                         'Kadra' => [get_post_type_archive_link('athlete'), is_post_type_archive('athlete') || is_tax('sezon')],
                         'Aktualności' => [mikroloty_news_url(), is_home() || is_singular('post') || is_category()],
                         'Dokumenty' => [mikroloty_page_url('dokumenty'), is_page('dokumenty')],
