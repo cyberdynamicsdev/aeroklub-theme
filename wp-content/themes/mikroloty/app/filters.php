@@ -17,6 +17,19 @@ add_filter('excerpt_more', fn () => '…');
 add_filter('run_wptexturize', '__return_false');
 
 /**
+ * Browser tab and search results: cup name with its season, list name as on the page.
+ */
+add_filter('document_title_parts', function (array $parts): array {
+    if (is_singular('compcal_series') && function_exists('compcal_get_series')) {
+        $parts['title'] = mikroloty_series_title(compcal_get_series(get_queried_object_id()));
+    } elseif (is_post_type_archive('compcal_series')) {
+        $parts['title'] = __('Rankingi', 'mikroloty');
+    }
+
+    return $parts;
+});
+
+/**
  * Blocks and shortcodes of the FlyResult Competitions plugin look like our pages.
  */
 add_filter('compcal_template_html', function ($html, string $name, array $data) {

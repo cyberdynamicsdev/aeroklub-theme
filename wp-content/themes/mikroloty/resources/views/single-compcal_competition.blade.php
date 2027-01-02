@@ -67,7 +67,7 @@
                 @if ($series)
                     <p class="text-ink-3 m-0" style="font-size:17px;">{{ __('Zawody zaliczane do:', 'mikroloty') }}
                         @foreach ($series as $item)
-                            <a href="{{ $item['url'] }}" class="text-primary underline hover:no-underline">{{ $item['title'] }}</a>{{ $loop->last ? '' : ',' }}
+                            <a href="{{ $item['url'] }}" class="text-primary underline hover:no-underline">{{ mikroloty_series_title($item) }}</a>{{ $loop->last ? '' : ',' }}
                         @endforeach
                     </p>
                 @endif

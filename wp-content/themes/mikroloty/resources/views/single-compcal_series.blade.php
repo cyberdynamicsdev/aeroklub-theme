@@ -6,10 +6,7 @@
             the_post();
             $series = compcal_get_series(get_the_ID());
             $locked = post_password_required();
-            $title = get_the_title();
-            if ($series['season'] !== '' && ! str_contains($title, $series['season'])) {
-                $title .= ' ' . $series['season'];
-            }
+            $title = mikroloty_series_title($series);
             $standings = $locked ? [] : compcal_get_standings(get_the_ID());
             $listed = array_column(array_filter($series['competitions'], fn ($item) => $item['included'] && is_post_publicly_viewable($item['id'])), 'id');
             $competitions = $locked ? [] : array_filter(array_map('mikroloty_competition', $listed));

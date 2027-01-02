@@ -183,6 +183,19 @@ if (! function_exists('mikroloty_cup_url')) {
     }
 }
 
+if (! function_exists('mikroloty_series_title')) {
+    /**
+     * Cup name with its season: "Mikrolotowy Puchar Polski 2026". The season is
+     * a separate field, so it is added only when the name does not have it.
+     */
+    function mikroloty_series_title(array $series): string
+    {
+        return $series['season'] === '' || str_contains($series['title'], $series['season'])
+            ? $series['title']
+            : $series['title'].' '.$series['season'];
+    }
+}
+
 if (! function_exists('mikroloty_points')) {
     /**
      * Points without needless zeros: "68", "12,5", "9 096,1". Some Polish language
