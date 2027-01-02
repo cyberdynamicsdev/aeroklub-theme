@@ -44,6 +44,13 @@
             "instructions": "Link ukrywa się, gdy pole jest puste."
         },
         {
+            "key": "field_layout_bar_instagram_url",
+            "label": "Instagram — adres",
+            "name": "bar_instagram_url",
+            "type": "url",
+            "instructions": "Link ukrywa się, gdy pole jest puste."
+        },
+        {
             "key": "field_layout_tab_footer",
             "label": "Stopka",
             "type": "tab",

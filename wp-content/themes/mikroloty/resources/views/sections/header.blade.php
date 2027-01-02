@@ -5,6 +5,7 @@
     $barLinkLabel = mikroloty_t(get_field('bar_link_label', 'option') ?: 'Portal Informacyjny Aeroklubu Polskiego');
     $barLinkUrl = get_field('bar_link_url', 'option') ?: 'https://piap.aeroklub-polski.pl/';
     $barFacebookUrl = get_field('bar_facebook_url', 'option');
+    $barInstagramUrl = get_field('bar_instagram_url', 'option');
 @endphp
 
 {{-- Top utility bar --}}
@@ -29,7 +30,13 @@
                 @if ($barFacebookUrl)
                     <a href="{{ $barFacebookUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 22v-9h3l.5-4H13V6.5c0-1.1.3-1.9 1.9-1.9H17V1.1C16.6 1.1 15.4 1 14 1c-3 0-5 1.8-5 5.1V9H6v4h3v9h4z" /></svg>
-                        Facebook
+                        <span class="sr-only md:not-sr-only">Facebook</span>
+                    </a>
+                @endif
+                @if ($barInstagramUrl)
+                    <a href="{{ $barInstagramUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-ink hover:text-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01" /></svg>
+                        <span class="sr-only md:not-sr-only">Instagram</span>
                     </a>
                 @endif
             </div>
