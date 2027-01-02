@@ -143,21 +143,7 @@ if (! function_exists('mikroloty_finished_competitions')) {
      */
     function mikroloty_finished_competitions(int $limit): array
     {
-        if ($limit < 1 || ! post_type_exists('compcal_competition')) {
-            return [];
-        }
-
-        // The plugin has no function for this, so its fields are read directly.
-        return get_posts([
-            'post_type' => 'compcal_competition',
-            'posts_per_page' => $limit,
-            'fields' => 'ids',
-            'meta_key' => '_compcal_start_date',
-            'orderby' => 'meta_value',
-            'order' => 'DESC',
-            'meta_query' => [['key' => '_compcal_status', 'value' => 'finished']],
-            'suppress_filters' => false,
-        ]);
+        return $limit > 0 && function_exists('compcal_get_past') ? array_column(compcal_get_past($limit), 'id') : [];
     }
 }
 
@@ -168,18 +154,9 @@ if (! function_exists('mikroloty_cup_url')) {
      */
     function mikroloty_cup_url(): ?string
     {
-        $cups = post_type_exists('compcal_series') ? get_posts([
-            'post_type' => 'compcal_series',
-            'posts_per_page' => 1,
-            'fields' => 'ids',
-            'meta_key' => '_compcal_series_season',
-            'orderby' => 'meta_value',
-            'order' => 'DESC',
-            'meta_query' => [['key' => '_compcal_series_format', 'value' => 'cup']],
-            'suppress_filters' => false,
-        ]) : [];
+        $cups = function_exists('compcal_get_series_list') ? compcal_get_series_list(1, 'cup') : [];
 
-        return $cups ? get_permalink($cups[0]) : mikroloty_page_url('ranking');
+        return $cups ? $cups[0]['url'] : mikroloty_page_url('ranking');
     }
 }
 
@@ -422,29 +399,13 @@ if (! function_exists('mikroloty_announcement')) {
 
 if (! function_exists('mikroloty_post_competitions')) {
     /**
-     * IDs of competitions that have the given news post in "Powiązane
-     * aktualności", latest first.
+     * IDs of competitions related to the given news post, latest first.
      *
      * @return int[]
      */
     function mikroloty_post_competitions(int $postId): array
     {
-        if (! post_type_exists('compcal_competition')) {
-            return [];
-        }
-
-        // LIKE narrows the list down, in_array() decides: the IDs are stored as a serialized array.
-        $ids = get_posts([
-            'post_type' => 'compcal_competition',
-            'posts_per_page' => -1,
-            'fields' => 'ids',
-            'meta_query' => [['key' => 'related_posts', 'value' => (string) $postId, 'compare' => 'LIKE']],
-            'suppress_filters' => false,
-        ]);
-        $ids = array_filter($ids, fn ($id) => in_array($postId, array_map('intval', (array) get_post_meta($id, 'related_posts', true)), true));
-        usort($ids, fn ($a, $b) => strcmp((string) mikroloty_competition($b)['start_date'], (string) mikroloty_competition($a)['start_date']));
-
-        return $ids;
+        return function_exists('compcal_get_post_competitions') ? array_column(compcal_get_post_competitions($postId), 'id') : [];
     }
 }
 
@@ -455,12 +416,12 @@ if (! function_exists('mikroloty_competition_signup_url')) {
      */
     function mikroloty_competition_signup_url(array $competition): string
     {
-        $deadline = (string) get_post_meta($competition['id'], 'signup_deadline', true);
+        $deadline = $competition['signup_deadline'];
         $open = $competition['status'] === 'planned'
             && ($competition['days_to_start'] === null || $competition['days_to_start'] > 0)
-            && (! $deadline || $deadline >= current_time('Ymd'));
+            && (! $deadline || $deadline >= current_time('Y-m-d'));
 
-        return $open ? (string) get_post_meta($competition['id'], 'signup_url', true) : '';
+        return $open ? $competition['signup_url'] : '';
     }
 }
 

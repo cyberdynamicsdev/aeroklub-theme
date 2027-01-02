@@ -15,8 +15,8 @@
             $documents = $locked ? [] : $competition['documents'];
             $series = compcal_get_competition_series(get_the_ID());
             $signupUrl = mikroloty_competition_signup_url($competition);
-            $deadline = $planned ? mikroloty_date_range(get_post_meta(get_the_ID(), 'signup_deadline', true)) : '';
-            $related = array_filter((array) get_post_meta(get_the_ID(), 'related_posts', true), fn ($id) => $id && get_post_status($id) === 'publish');
+            $deadline = $planned ? mikroloty_date_range($competition['signup_deadline']) : '';
+            $related = $competition['related_posts'];
         @endphp
 
         <x-page-header

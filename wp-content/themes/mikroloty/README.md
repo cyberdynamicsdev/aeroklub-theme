@@ -48,7 +48,6 @@ mikroloty/
 │   ├── acf.php            # ładowanie acf-json + strony opcji motywu
 │   └── contact-form.php   # obsługa formularza kontaktowego (admin-post + wp_mail)
 ├── acf-json/              # definicje pól ACF (wersjonowane w git)
-│   ├── group_competition.json
 │   ├── group_athlete.json
 │   ├── group_document.json
 │   ├── group_faq.json
