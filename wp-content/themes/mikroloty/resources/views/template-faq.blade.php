@@ -11,7 +11,7 @@
         $labels = [
             'start' => __('Start w zawodach', 'mikroloty'),
             'licenses' => __('Licencje i przepisy', 'mikroloty'),
-            'squad' => __('Kadra narodowa', 'mikroloty'),
+            'squad' => __('Kadra Narodowa', 'mikroloty'),
             'other' => __('Inne', 'mikroloty'),
         ];
 

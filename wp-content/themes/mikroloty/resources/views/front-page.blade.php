@@ -2,6 +2,8 @@
 
 @section('content')
     @php
+        $linkUrl = fn ($link, $fallback = '#') => is_array($link) ? ($link['url'] ?? $fallback) : ($link ?: $fallback);
+
         // --- Theme options (Homepage) ---
         $heroImage = get_field('hero_image', 'option');
         // Background: ACF option, else the theme's bundled default photo (if present).
@@ -11,12 +13,12 @@
             $heroImageUrl = get_theme_file_uri('resources/images/hero-default.jpg');
             $heroImageAlt = __('Statki mikrolotowe na lotnisku o zachodzie słońca', 'mikroloty');
         }
-        $heroTitle = mikroloty_t(get_field('hero_title', 'option') ?: 'Komisja Mikrolotowa<br>Aeroklubu Polskiego');
-        $heroLead = mikroloty_t(get_field('hero_lead', 'option') ?: 'Aktualności, kalendarz zawodów, wyniki i kadra narodowa.');
+        $heroTitle = mikroloty_t(get_field('hero_title', 'option') ?: 'Sport mikrolotowy');
+        $heroLead = mikroloty_t(get_field('hero_lead', 'option') ?: 'Na zawodach mikrolotowych rozgrywane są konkurencje nawigacyjne, ekonomiczne i precyzyjne. Zawodnicy rywalizują w Pucharze Polski i Mistrzostwach Polski, a Kadra Narodowa bierze udział w mistrzostwach świata FAI.');
         $btn1Label = mikroloty_t(get_field('hero_btn1_label', 'option') ?: 'Jak zacząć startować');
         $btn1Link = get_field('hero_btn1_link', 'option');
-        $btn2Label = mikroloty_t(get_field('hero_btn2_label', 'option') ?: 'Kalendarz zawodów');
-        $btn2Link = get_field('hero_btn2_link', 'option');
+        $btn2Label = mikroloty_t(get_field('hero_btn2_label', 'option') ?: 'Puchar Polski');
+        $btn2Link = $linkUrl(get_field('hero_btn2_link', 'option'), mikroloty_cup_url());
         $heroCaption = mikroloty_t(get_field('hero_caption', 'option'));
 
 
@@ -27,7 +29,7 @@
         $secCompTitle = mikroloty_t(get_field('sec_comp_title', 'option') ?: 'Kalendarz zawodów');
         $secNewsTitle = mikroloty_t(get_field('sec_news_title', 'option') ?: 'Aktualności');
         $secGalleryTitle = mikroloty_t(get_field('sec_gallery_title', 'option') ?: 'Galeria');
-        $secSquadTitle = mikroloty_t(get_field('sec_squad_title', 'option') ?: 'Kadra narodowa');
+        $secSquadTitle = mikroloty_t(get_field('sec_squad_title', 'option') ?: 'Kadra Narodowa');
 
         // --- Queries ---
         $upcoming = function_exists('compcal_get_upcoming') ? array_column(compcal_get_upcoming(5), 'id') : [];
@@ -41,31 +43,9 @@
         $currentSeason = mikroloty_current_season_term();
         $squad = array_slice(mikroloty_national_team($currentSeason), 0, 6);
 
-        $linkUrl = fn ($link, $fallback = '#') => is_array($link) ? ($link['url'] ?? $fallback) : ($link ?: $fallback);
     @endphp
 
-    {{-- ============ HERO ============ --}}
-    <section class="relative bg-primary text-white overflow-hidden flex items-stretch" style="min-height:clamp(280px,40vh,400px);">
-        @if ($heroImageUrl)
-            <img src="{{ $heroImageUrl }}" alt="{{ $heroImageAlt }}" class="absolute inset-0 w-full h-full object-cover" style="object-position:65% 57%;" />
-        @endif
-        <div class="hero-overlay absolute inset-0"></div>
-
-        <div class="relative z-[2] w-full container-site flex flex-col justify-center" style="padding-block:clamp(56px,9vw,104px);">
-            <div style="max-width:700px;">
-                <h1 class="font-heading font-bold m-0 mb-[22px]" style="font-size:clamp(30px,4.6vw,48px);line-height:1.1;">{!! $heroTitle !!}</h1>
-                <p class="text-white m-0 mb-[34px]" style="font-size:clamp(15px,1.5vw,18px);line-height:1.65;max-width:540px;">{{ $heroLead }}</p>
-                <div class="flex flex-wrap items-center gap-3.5">
-                    <a href="{{ $linkUrl($btn1Link, home_url('/jak-zaczac/')) }}" class="btn btn-primary">{{ $btn1Label }}</a>
-                    <a href="{{ $linkUrl($btn2Link, mikroloty_competitions_url() ?: home_url('/')) }}" class="btn btn-secondary">{{ $btn2Label }}</a>
-                </div>
-            </div>
-        </div>
-
-        @if ($heroCaption)
-            <div class="absolute bottom-3 z-[2]" style="right:clamp(20px,4vw,40px);font-size:11px;color:rgba(255,255,255,0.45);">{{ $heroCaption }}</div>
-        @endif
-    </section>
+    <h1 class="sr-only">{{ __('Komisja Mikrolotowa Aeroklubu Polskiego', 'mikroloty') }}</h1>
 
     {{-- ============ ANNOUNCEMENT ============ --}}
     @if ($announcement && $announcement['image'])
@@ -150,6 +130,31 @@
                 <a href="{{ mikroloty_competitions_url() ?: home_url('/') }}" class="panel-btn btn btn-quiet btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{{ __('Pełny kalendarz', 'mikroloty') }}</a>
             </div>
         </div>
+    </section>
+
+    {{-- ============ SPORT (photo strip: newcomers and current competitors) ============ --}}
+    <section id="sport" class="relative bg-primary text-white overflow-hidden flex items-stretch" style="min-height:clamp(280px,40vh,400px);">
+        @if ($heroImageUrl)
+            <img src="{{ $heroImageUrl }}" loading="lazy" alt="{{ $heroImageAlt }}" class="absolute inset-0 w-full h-full object-cover" style="object-position:65% 57%;" />
+        @endif
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="relative z-[2] w-full container-site flex flex-col justify-center" style="padding-block:clamp(56px,9vw,104px);">
+            <div style="max-width:700px;">
+                <h2 class="font-heading font-bold m-0 mb-5" style="font-size:clamp(30px,4.6vw,48px);line-height:1.1;">{!! $heroTitle !!}</h2>
+                <p class="font-normal text-white m-0 mb-[30px]" style="font-size:clamp(16px,1.5vw,18px);line-height:1.6;max-width:600px;">{{ $heroLead }}</p>
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="{{ $linkUrl($btn1Link, home_url('/jak-zaczac/')) }}" class="btn btn-primary">{{ $btn1Label }}</a>
+                    @if ($btn2Link)
+                        <a href="{{ $btn2Link }}" class="btn btn-secondary">{{ $btn2Label }}</a>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        @if ($heroCaption)
+            <div class="absolute bottom-3 z-[2]" style="right:clamp(20px,4vw,40px);font-size:11px;color:rgba(255,255,255,0.45);">{{ $heroCaption }}</div>
+        @endif
     </section>
 
     {{-- ============ CURRENT SQUAD ============ --}}

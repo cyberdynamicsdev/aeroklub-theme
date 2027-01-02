@@ -60,10 +60,10 @@
                 {{-- Until a menu is set in the panel. Items without an existing page are left out. --}}
                 @php
                     $menu = array_filter([
-                        'Jak zacząć' => [mikroloty_page_url('jak-zaczac'), is_page('jak-zaczac')],
-                        'Zawody' => [mikroloty_competitions_url(), is_post_type_archive(['compcal_competition', 'compcal_series']) || is_singular(['compcal_competition', 'compcal_series'])],
-                        'Kadra' => [get_post_type_archive_link('athlete'), is_post_type_archive('athlete') || is_tax('sezon')],
                         'Aktualności' => [mikroloty_news_url(), is_home() || is_singular('post') || is_category()],
+                        'Zawody' => [mikroloty_competitions_url(), is_post_type_archive(['compcal_competition', 'compcal_series']) || is_singular(['compcal_competition', 'compcal_series'])],
+                        'Jak zacząć' => [mikroloty_page_url('jak-zaczac'), is_page('jak-zaczac')],
+                        'Kadra' => [get_post_type_archive_link('athlete'), is_post_type_archive('athlete') || is_tax('sezon')],
                         'Dokumenty' => [mikroloty_page_url('dokumenty'), is_page('dokumenty')],
                         'Galeria' => [get_post_type_archive_link('album'), is_post_type_archive('album') || is_singular('album')],
                         'Kontakt' => [mikroloty_page_url('kontakt'), is_page('kontakt')],

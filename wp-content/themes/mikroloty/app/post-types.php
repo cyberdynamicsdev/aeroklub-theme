@@ -40,7 +40,7 @@ add_action('init', function () {
             'search_items' => __('Szukaj zawodników', 'mikroloty'),
             'not_found' => __('Nie znaleziono zawodników', 'mikroloty'),
             'all_items' => __('Zawodnicy', 'mikroloty'),
-            'archives' => __('Kadra narodowa', 'mikroloty'),
+            'archives' => __('Kadra Narodowa', 'mikroloty'),
         ],
         'public' => true,
         'has_archive' => true,

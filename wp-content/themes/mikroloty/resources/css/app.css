@@ -204,16 +204,20 @@
   .lightbox-btn { position: absolute; display: flex; padding: 10px; background: rgba(47, 31, 132, 0.7); color: #fff; cursor: pointer; transition: background 0.3s, color 0.3s; }
   .lightbox-btn:hover { background: var(--color-accent); color: var(--color-primary); }
 
-  /* Nakładka hero: najciemniej w lewym dolnym rogu, zanika ku prawemu górnemu.
-     Na telefonie i tablecie mocniejsza, bo tytuł leży tam na jasnym niebie. */
-  .hero-overlay {
-    background: linear-gradient(to top right, rgba(34, 34, 34, 0.9) 0%, rgba(34, 34, 34, 0.7) 50%, rgba(34, 34, 34, 0) 100%);
-  }
+  /* Nakładka sekcji ze zdjęciem: fiolet strony, mocniejszy pod tekstem, lekki po prawej.
+     Na telefonie i tablecie tekst zajmuje całą szerokość, więc nakładka jest równa. */
+  .hero-overlay { background: rgba(33, 22, 92, 0.65); }
   @media (min-width: 1024px) {
     .hero-overlay {
-      background: linear-gradient(to top right, rgba(34, 34, 34, 0.9) 0%, rgba(34, 34, 34, 0.5) 40%, rgba(34, 34, 34, 0) 70%);
+      background: linear-gradient(to right, rgba(33, 22, 92, 0.8) 0%, rgba(33, 22, 92, 0.65) 40%, rgba(47, 31, 132, 0.2) 80%);
     }
   }
+
+  /* Fioletowy hover zlewałby się tu z nakładką. */
+  #sport .btn-primary:hover,
+  #sport .btn-primary:focus { background: #fff; color: var(--color-primary); }
+  #sport .btn-secondary:hover,
+  #sport .btn-secondary:focus { background: var(--color-accent); color: var(--color-primary); }
 
   /* Panel strony głównej jak w paralotniach: szary box, przycisk przy dolnej krawędzi */
   .panel {
@@ -359,6 +363,16 @@
 }
 .prose :is(iframe, video, object) {
   max-width: 100%;
+}
+
+/* Rysunki konkurencji na stronie Jak zacząć ([rysunek nazwa="trasa"]). */
+.task-drawing {
+  color: var(--color-primary);
+}
+.task-drawing svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Skład komisji na stronie Kontakt: nagłówki jak "Dane kontaktowe" (.section-title + .heading-line). */

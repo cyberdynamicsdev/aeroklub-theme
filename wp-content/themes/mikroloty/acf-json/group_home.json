@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_home_tab_hero",
-            "label": "Hero",
+            "label": "Sekcja ze zdjęciem",
             "type": "tab",
             "placement": "top"
         },
@@ -24,14 +24,15 @@
             "type": "textarea",
             "rows": 2,
             "new_lines": "br",
-            "default_value": "Komisja Mikrolotowa<br>Aeroklubu Polskiego"
+            "default_value": "Sport mikrolotowy"
         },
         {
             "key": "field_home_hero_lead",
             "label": "Opis (lead)",
             "name": "hero_lead",
             "type": "textarea",
-            "rows": 3
+            "rows": 3,
+            "default_value": "Na zawodach mikrolotowych rozgrywane są konkurencje nawigacyjne, ekonomiczne i precyzyjne. Zawodnicy rywalizują w Pucharze Polski i Mistrzostwach Polski, a Kadra Narodowa bierze udział w mistrzostwach świata FAI."
         },
         {
             "key": "field_home_hero_btn1_label",
@@ -52,7 +53,7 @@
             "label": "Przycisk 2 — tekst",
             "name": "hero_btn2_label",
             "type": "text",
-            "default_value": "Kalendarz zawodów"
+            "default_value": "Puchar Polski"
         },
         {
             "key": "field_home_hero_btn2_link",
@@ -99,7 +100,7 @@
             "label": "Kadra — tytuł",
             "name": "sec_squad_title",
             "type": "text",
-            "default_value": "Kadra narodowa"
+            "default_value": "Kadra Narodowa"
         },
         {
             "key": "field_home_tab_archives",

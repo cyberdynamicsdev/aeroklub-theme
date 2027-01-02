@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="103 274 437 112" width="437" fill="currentColor" role="img" aria-label="Trasa od startu przez bramki do finiszu, obok trasy obiekt do odnalezienia">
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M169.64 352.98C169.64 359.56 161.14 364.89 150.64 364.89C140.15 364.89 131.64 359.56 131.64 352.98C131.64 346.41 140.15 341.08 150.64 341.08C161.14 341.08 169.64 346.41 169.64 352.98"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M282.64 329.17C282.64 335.75 274.14 341.08 263.64 341.08C253.15 341.08 244.64 335.75 244.64 329.17C244.64 322.59 253.15 317.26 263.64 317.26C274.14 317.26 282.64 322.59 282.64 329.17"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M376.23 364.61C376.23 371.19 367.73 376.52 357.23 376.52C346.74 376.52 338.23 371.19 338.23 364.61C338.23 358.03 346.74 352.7 357.23 352.7C367.73 352.7 376.23 358.03 376.23 364.61"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M452.32 329.17C452.32 335.75 443.81 341.08 433.32 341.08C422.83 341.08 414.32 335.75 414.32 329.17C414.32 322.59 422.83 317.26 433.32 317.26C443.81 317.26 452.32 322.59 452.32 329.17"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M237.1 328C239.59 328.32 242.1 328.71 244.64 329.17"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M234.24 327.68C235.19 327.78 236.14 327.88 237.1 328"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M184.5 334.22C185.28 333.9 186.05 333.59 186.84 333.3"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M164.82 345.06C171.1 340.63 177.66 337.01 184.5 334.22"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M280.85 334.22C303.97 340.33 323.77 348.67 340.27 359.24"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M376.23 364.61C404.03 363.43 425.08 352.72 429.95 340.89"/>
+<path d="M182.43 328.8L104.65 328.8L110.71 300.28L188.49 300.28L182.43 328.8"/>
+<path d="M148.86 328.8L148.86 353.81L157.3 328.8"/>
+<path d="M465.81 304.17L388.03 304.17L394.1 275.64L471.87 275.64L465.81 304.17"/>
+<path d="M432.24 304.17L432.24 329.17L440.69 304.17"/>
+<path d="M297.14 304.17L219.37 304.17L225.43 275.64L303.21 275.64L297.14 304.17"/>
+<path d="M263.58 304.17L263.58 329.17L272.02 304.17"/>
+<path d="M389.81 340.16L312.03 340.16L318.1 311.63L395.87 311.63L389.81 340.16"/>
+<path d="M356.24 340.16L356.24 365.16L364.69 340.16"/>
+<path fill="none" stroke="currentColor" stroke-width="3.96" d="M426.23 363.28C426.23 364.42 424.89 365.34 423.24 365.34C421.6 365.34 420.26 364.42 420.26 363.28C420.26 362.15 421.6 361.23 423.24 361.23C424.89 361.23 426.23 362.15 426.23 363.28"/>
+<path fill="none" stroke="currentColor" stroke-width="1" d="M423.24 363.28L443.23 363.28"/>
+<path d="M220.42 323.83L226.4 325.7L220.27 330.44L217.61 342.24L213.45 343.55L214.48 332.69L220.53 326.92L197.46 330.28L196.31 329.25L214.24 325.19L214.09 313.04L218.63 312.73L220.42 323.83"/>
+<path d="M198.02 323.86L200.88 328.78L197.92 334.78L195.51 335.06L195.6 324.15L198.02 323.86"/>
+<text x="146.5" y="320.5" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">START</text>
+<text x="430" y="296" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">FINISZ</text>
+<text x="261" y="296" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">BRAMKA</text>
+<text x="354" y="332" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">BRAMKA</text>
+<text x="448" y="368" font-size="14" font-weight="400" text-anchor="start">OBIEKT DO</text>
+<text x="448" y="383" font-size="14" font-weight="400" text-anchor="start">ODNALEZIENIA</text>
+</svg>

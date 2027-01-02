@@ -40,3 +40,14 @@ add_filter('compcal_template_html', function ($html, string $name, array $data) 
         default => $html,
     };
 }, 10, 3);
+
+/**
+ * Drawings of the competition tasks inside the page text: [rysunek nazwa="trasa"].
+ * Inline, so that they use the font and colours of the page.
+ */
+add_shortcode('rysunek', function ($atts): string {
+    $name = sanitize_key(shortcode_atts(['nazwa' => ''], $atts)['nazwa']);
+    $file = get_theme_file_path("resources/images/konkurencje/{$name}.svg");
+
+    return $name && is_file($file) ? '<figure class="task-drawing">'.file_get_contents($file).'</figure>' : '';
+});
